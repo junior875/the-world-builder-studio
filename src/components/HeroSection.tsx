@@ -56,14 +56,14 @@ const HeroSection = () => {
 
   const titleLines = lang === 'en'
     ? [
-        { text: 'I turn ambiguous', italic: false },
-        { text: 'engineering problems into', italic: false },
-        { text: 'production systems.', italic: true },
+        { text: 'From product vision', italic: false },
+        { text: 'to production', italic: false },
+        { text: 'systems.', italic: true },
       ]
     : [
-        { text: 'Transformo problemas', italic: false },
-        { text: 'ambíguos de engenharia', italic: false },
-        { text: 'em sistemas em produção.', italic: true },
+        { text: 'Da visão de produto', italic: false },
+        { text: 'ao sistema em', italic: false },
+        { text: 'produção.', italic: true },
       ];
 
   const tags = ['Python', 'TypeScript', 'Applied AI', 'Distributed Systems', 'Embedded & IoT'];
@@ -133,8 +133,8 @@ const HeroSection = () => {
             className="font-body font-light text-base md:text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl"
           >
             {t(
-              "End-to-end systems — from embedded firmware to multi-agent AI pipelines in the cloud. Currently shipping AI-powered industrial IoT products with enterprise clients.",
-              "Sistemas de ponta a ponta — de firmware embarcado a pipelines de IA multi-agente na nuvem. Atualmente entregando produtos IoT industriais com IA para clientes enterprise."
+              "Product-minded engineer who designs high-craft interfaces and delivers complete systems — from early concept to production-ready code with real users.",
+              "Engenheiro com mentalidade de produto que projeta interfaces de alta qualidade e entrega sistemas completos — do conceito inicial ao código em produção com usuários reais."
             )}
           </motion.p>
 
