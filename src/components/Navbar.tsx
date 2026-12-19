@@ -1,86 +1,247 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { useTheme } from '@/lib/theme';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Globe } from 'lucide-react';
+import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
+import { Sun, Moon, Globe, Github, Linkedin, Download, Menu, X } from 'lucide-react';
 
 const navLinks = [
   { en: 'Work', pt: 'Trabalhos', href: '#projects' },
-  { en: 'BIA', pt: 'BIA', href: '#bia' },
-  { en: 'E.VA', pt: 'E.VA', href: '#eva' },
+  { en: 'Systems', pt: 'Sistemas', href: '#systems' },
+  { en: 'Experience', pt: 'Experiência', href: '#experience' },
   { en: 'About', pt: 'Sobre', href: '#about' },
   { en: 'Contact', pt: 'Contato', href: '#contact' },
 ];
 
 const Navbar = () => {
-  const { lang, toggleLang } = useI18n();
+  const { lang, toggleLang, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastScrollY = useRef(0);
+  
+  const navY = useMotionValue(0);
+  const springY = useSpring(navY, { stiffness: 300, damping: 30 });
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const currentY = window.scrollY;
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+      
+      setScrolled(currentY > 50);
+      setProgress(total > 0 ? (currentY / total) * 100 : 0);
+      
+      if (currentY > lastScrollY.current && currentY > 100 && !mobileMenuOpen) {
+        setHidden(true);
+        navY.set(-80);
+      } else {
+        setHidden(false);
+        navY.set(0);
+      }
+      
+      lastScrollY.current = currentY;
     };
+    
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [mobileMenuOpen, navY]);
 
   return (
     <>
-      {/* Scroll progress */}
-      <div className="fixed top-0 left-0 z-[100] h-[2px] bg-primary transition-all duration-100" style={{ width: `${progress}%` }} />
+      <motion.div 
+        className="fixed top-0 left-0 z-[100] h-[2px] bg-gradient-to-r from-primary via-primary to-primary/50"
+        style={{ 
+          width: `${progress}%`,
+          boxShadow: '0 0 10px var(--primary), 0 0 20px var(--primary)'
+        }}
+      />
 
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-background/70 backdrop-blur-xl border-b border-border' : ''}`}>
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" className="font-mono-dm text-sm tracking-widest uppercase text-foreground">
-            JOSÉ EDUARDO IZIDORO JÚNIOR · 23 ANOS
-          </a>
+      <motion.nav 
+        style={{ y: springY }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled 
+            ? 'bg-background/60 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.1)]' 
+            : 'bg-transparent'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="h-16 flex items-center justify-between relative">
+            <motion.a 
+              href="#" 
+              className="font-mono-dm text-xs sm:text-sm tracking-[0.2em] uppercase text-foreground hover:text-primary transition-colors duration-300"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <span className="font-medium">JOSÉ EDUARDO</span>
+              <span className="text-muted-foreground ml-2">· 23</span>
+            </motion.a>
 
-          <div className="flex items-center gap-8">
-            <div className="hidden md:flex items-center gap-6">
-              {navLinks.map(link => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors relative group"
+            <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
+              <div className="hidden lg:flex items-center gap-1">
+                {navLinks.map((link, i) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    className="relative px-3 py-2 font-mono-dm text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-300 group"
+                  >
+                    {lang === 'en' ? link.en : link.pt}
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary rounded-full transition-all duration-300 group-hover:w-[60%] opacity-0 group-hover:opacity-100" />
+                  </motion.a>
+                ))}
+              </div>
+
+              <div className="hidden sm:flex items-center gap-1 ml-2 pl-4 border-l border-border/50">
+                <motion.a
+                  href="https://github.com/junior875"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  title="GitHub"
                 >
-                  {lang === 'en' ? link.en : link.pt}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full" />
-                </a>
-              ))}
+                  <Github className="w-4 h-4" />
+                </motion.a>
+                <motion.a
+                  href="https://www.linkedin.com/in/jos%C3%A9-eduardo-izidoro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  title="LinkedIn"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </motion.a>
+                <motion.a
+                  href="/cv/Jose_Eduardo_Izidoro_Jr_CV.pdf"
+                  download="Jose_Eduardo_Izidoro_Jr_CV.pdf"
+                  className="flex items-center gap-1.5 px-3 py-1.5 ml-1 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-all duration-300 font-mono-dm text-xs border border-primary/20"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">{t('CV', 'CV')}</span>
+                </motion.a>
+              </div>
+
+              <div className="flex items-center gap-1">
+                <motion.button
+                  onClick={toggleLang}
+                  className="flex items-center justify-center gap-1.5 w-9 h-9 rounded-lg font-mono-dm text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                </motion.button>
+
+                <motion.button
+                  onClick={toggleTheme}
+                  className="flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all duration-300"
+                  whileHover={{ scale: 1.05, rotate: 15 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={theme}
+                      initial={{ scale: 0, rotate: -90 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      exit={{ scale: 0, rotate: 90 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                    </motion.div>
+                  </AnimatePresence>
+                </motion.button>
+
+                <motion.button
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={mobileMenuOpen ? 'close' : 'menu'}
+                      initial={{ scale: 0, rotate: -90 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      exit={{ scale: 0, rotate: 90 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                    </motion.div>
+                  </AnimatePresence>
+                </motion.button>
+              </div>
             </div>
-
-            <button
-              onClick={toggleLang}
-              className="flex items-center gap-1.5 font-mono-dm text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={lang}
-                  initial={{ rotateY: 90, opacity: 0 }}
-                  animate={{ rotateY: 0, opacity: 1 }}
-                  exit={{ rotateY: -90, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  style={{ display: 'inline-block' }}
-                >
-                  {lang === 'en' ? 'PT' : 'EN'}
-                </motion.span>
-              </AnimatePresence>
-            </button>
-
-            <button
-              onClick={toggleTheme}
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
           </div>
         </div>
-      </nav>
+
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+              className="lg:hidden bg-background/80 backdrop-blur-2xl border-b border-white/[0.08] overflow-hidden"
+            >
+              <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-1">
+                {navLinks.map((link, i) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    className="font-mono-dm text-sm uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/[0.03] transition-all duration-300 py-3 px-3 rounded-lg"
+                  >
+                    {lang === 'en' ? link.en : link.pt}
+                  </motion.a>
+                ))}
+                <motion.div 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.3 }}
+                  className="flex items-center gap-2 pt-4 mt-2 border-t border-border/50"
+                >
+                  <a
+                    href="https://github.com/junior875"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span className="font-mono-dm text-xs">GitHub</span>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/jos%C3%A9-eduardo-izidoro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    <span className="font-mono-dm text-xs">LinkedIn</span>
+                  </a>
+                  <a
+                    href="/cv/Jose_Eduardo_Izidoro_Jr_CV.pdf"
+                    download="Jose_Eduardo_Izidoro_Jr_CV.pdf"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-all border border-primary/20"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span className="font-mono-dm text-xs">{t('CV', 'CV')}</span>
+                  </a>
+                </motion.div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.nav>
     </>
   );
 };

@@ -4,6 +4,8 @@ import Navbar from '@/components/Navbar';
 import CustomCursor from '@/components/CustomCursor';
 import HeroSection from '@/components/HeroSection';
 import ProjectsSection from '@/components/ProjectsSection';
+import SystemsSection from '@/components/SystemsSection';
+import ExperienceSection from '@/components/ExperienceSection';
 import PhotosSection from '@/components/PhotosSection';
 import PersonalSection from '@/components/PersonalSection';
 import BiaSection from '@/components/BiaSection';
@@ -20,6 +22,8 @@ const Index = () => {
         <main>
           <HeroSection />
           <ProjectsSection />
+          <SystemsSection />
+          <ExperienceSection />
           <PhotosSection />
           <PersonalSection />
           <BiaSection />

@@ -6,12 +6,6 @@ const PersonalSection = () => {
 
   const cards = [
     {
-      titleEn: 'Neurodivergent',
-      titlePt: 'Neurodivergente',
-      descEn: "Diagnosed and embraced. It's the reason I obsess deeply, switch contexts without losing thread, and find genuine excitement in problems most people avoid.",
-      descPt: 'Diagnosticado e abraçado. É a razão pela qual eu me aprofundo obsessivamente, troco contexto sem perder o fio, e encontro empolgação genuína em problemas que a maioria evita.',
-    },
-    {
       titleEn: 'Scientific research',
       titlePt: 'Pesquisa científica',
       descEn: 'Published at VIII Simpósio de Iniciação Científica (UNIFEI), funded by CNPq and FAPEMIG. Comparative analysis of JavaScript vs WebAssembly performance using donated TV boxes as hardware. Score: 10/10.',
@@ -96,7 +90,7 @@ const PersonalSection = () => {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-3 gap-4">
           {cards.map((card, i) => (
             <motion.div
               key={i}

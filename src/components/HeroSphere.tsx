@@ -2,17 +2,24 @@ import { useRef, useMemo, useEffect, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const SphereCore = ({ scrollProgress }: { scrollProgress: number }) => {
+interface SphereProps {
+  scrollProgress: number;
+  mouseX: number;
+  mouseY: number;
+}
+
+const SphereCore = ({ scrollProgress, mouseX, mouseY }: SphereProps) => {
   const groupRef = useRef<THREE.Group>(null);
   const wireRef1 = useRef<THREE.Mesh>(null);
   const wireRef2 = useRef<THREE.Mesh>(null);
   const pointsRef = useRef<THREE.Points>(null);
   const linesRef = useRef<THREE.LineSegments>(null);
+  const targetRotationX = useRef(0);
+  const targetRotationY = useRef(0);
 
-  // Generate random node positions on sphere surface
   const { nodePositions, linePositions } = useMemo(() => {
     const nodes: THREE.Vector3[] = [];
-    const count = 60;
+    const count = 80;
     for (let i = 0; i < count; i++) {
       const phi = Math.acos(2 * Math.random() - 1);
       const theta = Math.random() * Math.PI * 2;
@@ -31,11 +38,10 @@ const SphereCore = ({ scrollProgress }: { scrollProgress: number }) => {
       nodeArr[i * 3 + 2] = n.z;
     });
 
-    // Connect nearby nodes
     const lines: number[] = [];
     for (let i = 0; i < count; i++) {
       for (let j = i + 1; j < count; j++) {
-        if (nodes[i].distanceTo(nodes[j]) < 1.5) {
+        if (nodes[i].distanceTo(nodes[j]) < 1.3) {
           lines.push(nodes[i].x, nodes[i].y, nodes[i].z);
           lines.push(nodes[j].x, nodes[j].y, nodes[j].z);
         }
@@ -47,9 +53,15 @@ const SphereCore = ({ scrollProgress }: { scrollProgress: number }) => {
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
+    
+    targetRotationX.current = mouseY * 0.3;
+    targetRotationY.current = mouseX * 0.5;
+    
     if (groupRef.current) {
-      groupRef.current.rotation.y = t * 0.08 + scrollProgress * 2;
-      groupRef.current.position.x = scrollProgress * 2;
+      groupRef.current.rotation.y += (targetRotationY.current + t * 0.08 - groupRef.current.rotation.y) * 0.03;
+      groupRef.current.rotation.x += (targetRotationX.current - groupRef.current.rotation.x) * 0.03;
+      groupRef.current.position.x = scrollProgress * 3 + mouseX * 0.5;
+      groupRef.current.position.y = mouseY * 0.3;
     }
     if (wireRef1.current) {
       wireRef1.current.rotation.y = t * 0.1;
@@ -58,47 +70,57 @@ const SphereCore = ({ scrollProgress }: { scrollProgress: number }) => {
       wireRef2.current.rotation.y = -t * 0.07;
       wireRef2.current.rotation.x = t * 0.04;
     }
-    // Pulse nodes
     if (pointsRef.current) {
       const mat = pointsRef.current.material as THREE.PointsMaterial;
-      mat.size = 0.04 + Math.sin(t * 1.5) * 0.01;
+      mat.size = 0.04 + Math.sin(t * 1.5) * 0.015;
+      mat.opacity = 0.6 + Math.sin(t * 2) * 0.2;
+    }
+    if (linesRef.current) {
+      const mat = linesRef.current.material as THREE.LineBasicMaterial;
+      mat.opacity = 0.08 + Math.sin(t * 1.2) * 0.04;
     }
   });
 
   return (
     <group ref={groupRef}>
-      {/* Main wireframe sphere */}
       <mesh ref={wireRef1}>
-        <sphereGeometry args={[2, 24, 24]} />
-        <meshBasicMaterial color="#1D9E75" wireframe transparent opacity={0.1} />
+        <sphereGeometry args={[2, 32, 32]} />
+        <meshBasicMaterial color="#1D9E75" wireframe transparent opacity={0.08} />
       </mesh>
 
-      {/* Second wireframe layer */}
       <mesh ref={wireRef2}>
-        <sphereGeometry args={[2.05, 18, 18]} />
-        <meshBasicMaterial color="#1D9E75" wireframe transparent opacity={0.06} />
+        <sphereGeometry args={[2.1, 20, 20]} />
+        <meshBasicMaterial color="#1D9E75" wireframe transparent opacity={0.04} />
       </mesh>
 
-      {/* Nodes */}
+      <mesh>
+        <sphereGeometry args={[2.2, 16, 16]} />
+        <meshBasicMaterial color="#1D9E75" wireframe transparent opacity={0.02} />
+      </mesh>
+
       <points ref={pointsRef}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[nodePositions, 3]} />
         </bufferGeometry>
-        <pointsMaterial color="#1D9E75" size={0.05} transparent opacity={0.7} sizeAttenuation />
+        <pointsMaterial color="#1D9E75" size={0.06} transparent opacity={0.8} sizeAttenuation />
       </points>
 
-      {/* Connection lines */}
       <lineSegments ref={linesRef}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial color="#1D9E75" transparent opacity={0.12} />
+        <lineBasicMaterial color="#1D9E75" transparent opacity={0.1} />
       </lineSegments>
     </group>
   );
 };
 
-const HeroSphere = () => {
+interface HeroSphereProps {
+  mouseX?: number;
+  mouseY?: number;
+}
+
+const HeroSphere = ({ mouseX = 0, mouseY = 0 }: HeroSphereProps) => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -123,14 +145,14 @@ const HeroSphere = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 hidden md:block">
+    <div ref={containerRef} className="absolute inset-0 hidden md:block pointer-events-none">
       {isVisible && (
         <Canvas
           camera={{ position: [0, 0, 5.5], fov: 50 }}
           style={{ position: 'absolute', inset: 0 }}
           gl={{ antialias: true, alpha: true }}
         >
-          <SphereCore scrollProgress={scrollProgress} />
+          <SphereCore scrollProgress={scrollProgress} mouseX={mouseX} mouseY={mouseY} />
         </Canvas>
       )}
     </div>
