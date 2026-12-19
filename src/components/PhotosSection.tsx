@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
 
 const PhotosSection = () => {
   const { t } = useI18n();
@@ -24,19 +26,17 @@ const PhotosSection = () => {
   return (
     <section className="py-24 md:py-32 bg-black/95">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <p className="font-mono-dm text-xs uppercase tracking-[0.25em] text-white/30 mb-4">Behind the work</p>
+        <div className="mb-16">
+          <ScrambleText
+            as="p"
+            text="Behind the work"
+            className="font-mono-dm text-xs uppercase tracking-[0.25em] text-white/30 mb-4"
+          />
           <h2 className="font-display text-3xl md:text-5xl text-white">
-            {t('Hardware ships.', 'O hardware é entregue.')}
-            <br />
-            <span className="italic text-white/35">{t('Not slides.', 'Não slides.')}</span>
+            <MaskLine>{t('Hardware ships.', 'O hardware é entregue.')}</MaskLine>
+            <MaskLine delay={0.1} className="italic text-white/35">{t('Not slides.', 'Não slides.')}</MaskLine>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-6">
           {photos.map((photo, i) => (

@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
 import { Linkedin, Mail, Github, Download, MapPin, ExternalLink } from 'lucide-react';
 
 const ContactSection = () => {
@@ -22,25 +24,16 @@ const ContactSection = () => {
     <section id="contact" className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-4xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <ScrambleText
+            as="p"
+            text={t("Let's talk", 'Vamos conversar')}
             className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4 text-center"
-          >
-            {t("Let's talk", 'Vamos conversar')}
-          </motion.p>
+          />
 
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-display text-3xl md:text-5xl mb-8 text-center"
-          >
-            {t('Open to the', 'Aberto à')}
-            <br />
-            <span className="italic text-muted-foreground">{t('right opportunity.', 'oportunidade certa.')}</span>
-          </motion.h2>
+          <h2 className="font-display text-3xl md:text-5xl mb-8 text-center">
+            <MaskLine>{t('Open to the', 'Aberto à')}</MaskLine>
+            <MaskLine delay={0.1} className="italic text-muted-foreground">{t('right opportunity.', 'oportunidade certa.')}</MaskLine>
+          </h2>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -86,9 +79,7 @@ const ContactSection = () => {
           >
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground mb-4">
-                  {t('Contact', 'Contato')}
-                </h3>
+                <ScrambleText as="h3" text={t('Contact', 'Contato')} className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground mb-4" />
                 <div className="space-y-3">
                   {primaryLinks.map((link, i) => {
                     const Icon = link.icon;
@@ -116,9 +107,7 @@ const ContactSection = () => {
               </div>
 
               <div>
-                <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground mb-4">
-                  {t('Companies', 'Empresas')}
-                </h3>
+                <ScrambleText as="h3" text={t('Companies', 'Empresas')} className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground mb-4" />
                 <div className="space-y-3">
                   {companyLinks.map((link, i) => (
                     <a

@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { I18nProvider } from '@/lib/i18n';
 import { ThemeProvider } from '@/lib/theme';
 import Navbar from '@/components/Navbar';
@@ -15,24 +16,28 @@ import ContactSection from '@/components/ContactSection';
 
 const Index = () => {
   return (
-    <ThemeProvider>
-      <I18nProvider>
-        <CustomCursor />
-        <Navbar />
-        <main>
-          <HeroSection />
-          <ProjectsSection />
-          <SystemsSection />
-          <ExperienceSection />
-          <PhotosSection />
-          <PersonalSection />
-          <BiaSection />
-          <EvaSection />
-          <AboutSection />
-          <ContactSection />
-        </main>
-      </I18nProvider>
-    </ThemeProvider>
+    // reducedMotion="user": with "reduce motion" on in the OS, every framer
+    // animation skips its movement and only keeps opacity changes.
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <I18nProvider>
+          <CustomCursor />
+          <Navbar />
+          <main>
+            <HeroSection />
+            <ProjectsSection />
+            <SystemsSection />
+            <ExperienceSection />
+            <PhotosSection />
+            <PersonalSection />
+            <BiaSection />
+            <EvaSection />
+            <AboutSection />
+            <ContactSection />
+          </main>
+        </I18nProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 };
 

@@ -1,8 +1,34 @@
-import { useState, useRef, MouseEvent } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { useState, useRef, type KeyboardEvent, type MouseEvent } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useInView,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
 import { flagshipProjects, secondaryProjects, type Project } from '@/data/projects';
 import { X, ChevronRight, Users, Lock } from 'lucide-react';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
+import { EASE_OUT_EXPO } from '@/components/motion/easing';
+import { Reveal } from '@/components/motion/Reveal';
+
+/** Cursor position inside a card, as motion values: hovering never re-renders. */
+const usePointerInCard = () => {
+  const x = useMotionValue(-1000);
+  const y = useMotionValue(-1000);
+  const track = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set(e.clientX - rect.left);
+    y.set(e.clientY - rect.top);
+    return rect;
+  };
+  return { x, y, track };
+};
 
 const ArchitectureDiagram = ({ project }: { project: Project }) => {
   const { t } = useI18n();
@@ -388,42 +414,64 @@ const CaseStudyModal = ({ project, onClose }: { project: Project; onClose: () =>
 
 const FlagshipProjectCard = ({ project, index, onClick }: { project: Project; index: number; onClick: () => void }) => {
   const { t } = useI18n();
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+  const reduce = useReducedMotion();
+  const pointer = usePointerInCard();
+
+  // Tilt toward the cursor: -0.5..0.5 across the card, eased by a spring.
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(tiltY, (v) => -v * 5), { stiffness: 180, damping: 18 });
+  const rotateY = useSpring(useTransform(tiltX, (v) => v * 7), { stiffness: 180, damping: 18 });
+
+  const spotlight = useMotionTemplate`radial-gradient(600px circle at ${pointer.x}px ${pointer.y}px, rgba(29, 158, 117, 0.13), transparent 40%)`;
+  const borderGlow = useMotionTemplate`radial-gradient(360px circle at ${pointer.x}px ${pointer.y}px, rgba(29, 158, 117, 0.75), transparent 45%)`;
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+    const rect = pointer.track(e);
+    if (reduce) return;
+    tiltX.set((e.clientX - rect.left) / rect.width - 0.5);
+    tiltY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+  const handleMouseLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
   };
 
   return (
     <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 50 }}
+      role="button"
+      tabIndex={0}
+      aria-label={`${project.name}: ${t('view case study', 'ver case study')}`}
+      data-cursor-label={t('View', 'Ver')}
+      initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.9, delay: index * 0.08, ease: EASE_OUT_EXPO }}
+      style={{ rotateX, rotateY, transformPerspective: 1200 }}
       onClick={onClick}
+      onKeyDown={handleKeyDown}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative bg-card border border-border rounded-2xl p-6 md:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 cursor-pointer overflow-hidden"
-      whileHover={{ scale: 1.01 }}
+      onMouseLeave={handleMouseLeave}
+      className="group relative bg-card border border-border rounded-2xl p-6 md:p-8 transition-[border-color,box-shadow] duration-500 hover:border-primary/40 hover:shadow-[0_30px_60px_-30px_hsl(var(--primary)/0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer overflow-hidden"
     >
-      <div
+      <motion.div
+        aria-hidden="true"
         className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"
-        style={{
-          background: isHovered
-            ? `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 158, 117, 0.12), transparent 40%)`
-            : 'none',
-        }}
+        style={{ background: spotlight }}
       />
-      
+      {/* The border lights up where the cursor is. */}
+      <motion.div
+        aria-hidden="true"
+        className="border-glow-mask pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: borderGlow }}
+      />
+
       <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0">
         <span className="font-mono-dm text-xs text-primary flex items-center gap-1">
           {t('View case study', 'Ver case study')}
@@ -457,7 +505,7 @@ const FlagshipProjectCard = ({ project, index, onClick }: { project: Project; in
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 relative z-10">
           {project.stats.slice(0, 4).map((stat, i) => (
             <div key={i} className="text-center p-3 rounded-lg bg-secondary/30 backdrop-blur-sm">
-              <p className="font-mono-dm text-lg text-primary">{stat.value}</p>
+              <ScrambleText as="p" text={stat.value} delay={0.15 + i * 0.12} className="font-mono-dm text-lg text-primary" />
               <p className="font-mono-dm text-[10px] text-muted-foreground uppercase tracking-wider">
                 {t(stat.labelEn, stat.labelPt)}
               </p>
@@ -483,38 +531,23 @@ const FlagshipProjectCard = ({ project, index, onClick }: { project: Project; in
 
 const SecondaryProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const { t } = useI18n();
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
+  const pointer = usePointerInCard();
+  const spotlight = useMotionTemplate`radial-gradient(400px circle at ${pointer.x}px ${pointer.y}px, rgba(29, 158, 117, 0.1), transparent 40%)`;
 
   return (
     <motion.div
-      ref={cardRef}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="relative bg-card border border-border rounded-xl p-5 hover:border-primary/30 transition-all duration-300 overflow-hidden"
-      whileHover={{ scale: 1.02 }}
+      transition={{ duration: 0.8, delay: index * 0.06, ease: EASE_OUT_EXPO }}
+      onMouseMove={pointer.track}
+      className="group relative bg-card border border-border rounded-xl p-5 hover:border-primary/30 transition-colors duration-300 overflow-hidden"
+      whileHover={{ y: -3, transition: { duration: 0.3, ease: EASE_OUT_EXPO } }}
     >
-      <div
-        className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-500 rounded-xl"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 158, 117, 0.1), transparent 40%)`,
-        }}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: spotlight }}
       />
       
       <div className="relative z-10">
@@ -551,28 +584,25 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <p className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4">
-            {t('Selected Work', 'Trabalhos Selecionados')}
-          </p>
+        <div className="mb-16">
+          <ScrambleText
+            as="p"
+            text={t('Selected Work', 'Trabalhos Selecionados')}
+            className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4"
+          />
           <h2 className="font-display text-3xl md:text-5xl">
-            {t('Flagship products', 'Produtos principais')}
-            <br />
-            <span className="italic text-muted-foreground">{t('I shipped.', 'que entreguei.')}</span>
+            <MaskLine>{t('Flagship products', 'Produtos principais')}</MaskLine>
+            <MaskLine delay={0.1} className="italic text-muted-foreground">{t('I shipped.', 'que entreguei.')}</MaskLine>
           </h2>
-          <p className="font-body font-light text-muted-foreground mt-4 max-w-xl">
-            {t(
-              'Click any card to see the case study: problem, challenges, conceptual architecture, trade-offs, and impact.',
-              'Clique em qualquer card para ver o case study: problema, desafios, arquitetura conceitual, trade-offs e impacto.'
-            )}
-          </p>
-        </motion.div>
+          <Reveal delay={0.25}>
+            <p className="font-body font-light text-muted-foreground mt-4 max-w-xl">
+              {t(
+                'Click any card to see the case study: problem, challenges, conceptual architecture, trade-offs, and impact.',
+                'Clique em qualquer card para ver o case study: problema, desafios, arquitetura conceitual, trade-offs e impacto.'
+              )}
+            </p>
+          </Reveal>
+        </div>
 
         <div className="grid gap-6 mb-16">
           {flagshipProjects.map((project, i) => (

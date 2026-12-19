@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { useTheme } from '@/lib/theme';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useScroll, useSpring } from 'framer-motion';
 import { Sun, Moon, Globe, Github, Linkedin, Download, Menu, X } from 'lucide-react';
+import { ScrambleText } from '@/components/motion/ScrambleText';
 
 const navLinks = [
   { en: 'Work', pt: 'Trabalhos', href: '#projects' },
@@ -16,44 +17,59 @@ const Navbar = () => {
   const { lang, toggleLang, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const lastScrollY = useRef(0);
-  
+
   const navY = useMotionValue(0);
   const springY = useSpring(navY, { stiffness: 300, damping: 30 });
+
+  // Reading progress: a motion value, so scrolling never re-renders the navbar.
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => {
       const currentY = window.scrollY;
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      
       setScrolled(currentY > 50);
-      setProgress(total > 0 ? (currentY / total) * 100 : 0);
-      
-      if (currentY > lastScrollY.current && currentY > 100 && !mobileMenuOpen) {
-        setHidden(true);
-        navY.set(-80);
-      } else {
-        setHidden(false);
-        navY.set(0);
-      }
-      
+      navY.set(currentY > lastScrollY.current && currentY > 100 && !mobileMenuOpen ? -80 : 0);
       lastScrollY.current = currentY;
     };
-    
+
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [mobileMenuOpen, navY]);
 
+  // Scroll spy: the section crossing a thin band around the middle of the
+  // viewport is the active one.
+  useEffect(() => {
+    const ids = navLinks.map((link) => link.href.slice(1));
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        });
+        setActiveSection(ids.find((id) => visible.has(id)) ?? null);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-      <motion.div 
-        className="fixed top-0 left-0 z-[100] h-[2px] bg-gradient-to-r from-primary via-primary to-primary/50"
-        style={{ 
-          width: `${progress}%`,
-          boxShadow: '0 0 10px var(--primary), 0 0 20px var(--primary)'
+      <motion.div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 z-[100] h-[2px] origin-left bg-gradient-to-r from-primary via-primary to-primary/50"
+        style={{
+          scaleX: progress,
+          boxShadow: '0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary) / 0.6)'
         }}
       />
 
@@ -79,19 +95,36 @@ const Navbar = () => {
 
             <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
               <div className="hidden lg:flex items-center gap-1">
-                {navLinks.map((link, i) => (
-                  <motion.a
-                    key={link.href}
-                    href={link.href}
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                    className="relative px-3 py-2 font-mono-dm text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-300 group"
-                  >
-                    {lang === 'en' ? link.en : link.pt}
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary rounded-full transition-all duration-300 group-hover:w-[60%] opacity-0 group-hover:opacity-100" />
-                  </motion.a>
-                ))}
+                {navLinks.map((link, i) => {
+                  const active = activeSection === link.href.slice(1);
+                  return (
+                    <motion.a
+                      key={link.href}
+                      href={link.href}
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                      aria-current={active ? 'location' : undefined}
+                      className={`relative px-3 py-2 font-mono-dm text-xs uppercase tracking-wider hover:text-foreground transition-colors duration-300 group ${
+                        active ? 'text-foreground' : 'text-muted-foreground'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute inset-0 rounded-lg bg-primary/10 border border-primary/20"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <ScrambleText
+                        trigger="hover"
+                        text={lang === 'en' ? link.en : link.pt}
+                        className="relative"
+                      />
+                      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary rounded-full transition-all duration-300 group-hover:w-[60%] opacity-0 group-hover:opacity-100" />
+                    </motion.a>
+                  );
+                })}
               </div>
 
               <div className="hidden sm:flex items-center gap-1 ml-2 pl-4 border-l border-border/50">

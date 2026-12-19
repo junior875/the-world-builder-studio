@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
 import { Battery, MessageCircle, BarChart3, Wifi } from 'lucide-react';
 
 const features = [
@@ -41,26 +43,16 @@ const EvaSection = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <ScrambleText
+              as="p"
+              text="Atmos · Temperature Intelligence"
               className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4"
-            >
-              Atmos · Temperature Intelligence
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="font-display text-3xl md:text-5xl mb-6"
-            >
-              {t('Meet E.VA —', 'Conheça a E.VA —')}
-              <br />
-              {t('your sensors run', 'seus sensores rodam')}
-              <br />
-              <span className="italic text-muted-foreground">{t('for years. And talk.', 'por anos. E conversam.')}</span>
-            </motion.h2>
+            />
+            <h2 className="font-display text-3xl md:text-5xl mb-6">
+              <MaskLine>{t('Meet E.VA —', 'Conheça a E.VA —')}</MaskLine>
+              <MaskLine delay={0.1}>{t('your sensors run', 'seus sensores rodam')}</MaskLine>
+              <MaskLine delay={0.2} className="italic text-muted-foreground">{t('for years. And talk.', 'por anos. E conversam.')}</MaskLine>
+            </h2>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}

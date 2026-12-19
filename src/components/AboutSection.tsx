@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
 
 const hardSkills = [
   {
@@ -87,16 +89,10 @@ const AboutSection = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16">
           <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="font-display text-3xl md:text-5xl mb-8 text-foreground"
-            >
-              {t('Engineer.', 'Engenheiro.')}
-              <br />
-              <span className="italic text-muted-foreground">{t('Builder. Shipper.', 'Construtor. Entregador.')}</span>
-            </motion.h2>
+            <h2 className="font-display text-3xl md:text-5xl mb-8 text-foreground">
+              <MaskLine>{t('Engineer.', 'Engenheiro.')}</MaskLine>
+              <MaskLine delay={0.1} className="italic text-muted-foreground">{t('Builder. Shipper.', 'Construtor. Entregador.')}</MaskLine>
+            </h2>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -152,9 +148,7 @@ const AboutSection = () => {
               viewport={{ once: true }}
               className="mb-10"
             >
-              <h3 className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-6">
-                {t('Technical Skills', 'Habilidades Técnicas')}
-              </h3>
+              <ScrambleText as="h3" text={t('Technical Skills', 'Habilidades Técnicas')} className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-6" />
               <div className="space-y-0 border border-border rounded-xl overflow-hidden">
                 {hardSkills.map((skill, i) => (
                   <div key={i} className="border-b border-border last:border-b-0 px-4 py-3 bg-card/40 hover:bg-secondary/30 transition-colors">
@@ -177,9 +171,7 @@ const AboutSection = () => {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <h3 className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-6">
-                {t('Soft Skills', 'Soft Skills')}
-              </h3>
+              <ScrambleText as="h3" text={t('Soft Skills', 'Soft Skills')} className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-6" />
               <div className="space-y-0 border border-border rounded-xl overflow-hidden">
                 {softSkills.map((skill, i) => (
                   <div key={i} className="border-b border-border last:border-b-0 px-4 py-3 bg-card/40 hover:bg-secondary/30 transition-colors">

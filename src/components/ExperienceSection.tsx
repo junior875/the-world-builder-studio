@@ -1,5 +1,8 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
 import { Briefcase, GraduationCap, Award, ExternalLink } from 'lucide-react';
 
 interface Experience {
@@ -91,29 +94,35 @@ const certifications = [
 const ExperienceSection = () => {
   const { t, lang } = useI18n();
 
+  // The timeline's line fills in as the reader scrolls through the roles.
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 70%', 'end 55%'] });
+  const timelineProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
+
   return (
     <section id="experience" className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <p className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4">
-            {t('Career Path', 'Trajetória')}
-          </p>
+        <div className="mb-16">
+          <ScrambleText
+            as="p"
+            text={t('Career Path', 'Trajetória')}
+            className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4"
+          />
           <h2 className="font-display text-3xl md:text-5xl">
-            {t('Experience', 'Experiência')}
-            <br />
-            <span className="italic text-muted-foreground">{t('& education.', '& formação.')}</span>
+            <MaskLine>{t('Experience', 'Experiência')}</MaskLine>
+            <MaskLine delay={0.1} className="italic text-muted-foreground">{t('& education.', '& formação.')}</MaskLine>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <div className="relative">
+            <div ref={timelineRef} className="relative">
               <div className="absolute left-[11px] top-0 bottom-0 w-[2px] bg-border" />
+              <motion.div
+                aria-hidden="true"
+                className="absolute left-[11px] top-0 bottom-0 w-[2px] origin-top rounded-full bg-gradient-to-b from-primary via-primary to-primary/60 shadow-[0_0_12px_hsl(var(--primary)/0.7)]"
+                style={{ scaleY: timelineProgress }}
+              />
               
               {experiences.map((exp, i) => (
                 <motion.div
@@ -181,9 +190,7 @@ const ExperienceSection = () => {
                 <div className="p-2 rounded-lg bg-primary/10">
                   <GraduationCap className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">
-                  {t('Education', 'Formação')}
-                </h3>
+                <ScrambleText as="h3" text={t('Education', 'Formação')} className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground" />
               </div>
               <div>
                 <h4 className="font-display text-lg text-foreground mb-1">
@@ -218,9 +225,7 @@ const ExperienceSection = () => {
                 <div className="p-2 rounded-lg bg-primary/10">
                   <Award className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">
-                  {t('Certifications', 'Certificações')}
-                </h3>
+                <ScrambleText as="h3" text={t('Certifications', 'Certificações')} className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground" />
               </div>
               <div className="space-y-3">
                 {certifications.map((cert, i) => (

@@ -19,6 +19,21 @@ export default defineConfig(({ mode }) => ({
     allowedHosts: ["the-world-builder-studio-production.up.railway.app"],
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  build: {
+    rollupOptions: {
+      output: {
+        // Vendor code changes far less often than the app: give the big
+        // libraries their own files so a content deploy keeps them cached.
+        // three.js is left out on purpose: it is only reached through the
+        // lazy HeroSphere import, so Rollup already puts it in its own chunk.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (/[\\/]node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) return "motion";
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run[\\/]router)[\\/]/.test(id)) return "react";
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

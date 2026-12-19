@@ -97,6 +97,22 @@
     background: hsl(157 69% 37% / 0.25);
   }
 
+  /* Anchor jumps glide, and land below the fixed navbar. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* While the custom cursor is on, it replaces the native one everywhere. */
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 5px;
@@ -158,6 +174,16 @@
                 0 0 40px hsl(var(--primary) / 0.1);
   }
   
+  /* Shows an element's background only in a 1px ring along its edge:
+     put a gradient behind it and the card's border appears to light up. */
+  .border-glow-mask {
+    padding: 1px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
   .text-gradient-primary {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.7));
     -webkit-background-clip: text;

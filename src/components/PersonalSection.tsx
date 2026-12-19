@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
 
 const PersonalSection = () => {
   const { t } = useI18n();
@@ -51,21 +53,17 @@ const PersonalSection = () => {
   return (
     <section className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <p className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4">
-            {t('The person behind the engineer', 'A pessoa por trás do engenheiro')}
-          </p>
+        <div className="mb-16">
+          <ScrambleText
+            as="p"
+            text={t('The person behind the engineer', 'A pessoa por trás do engenheiro')}
+            className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4"
+          />
           <h2 className="font-display text-3xl md:text-5xl">
-            {t('More than', 'Mais do que')}
-            <br />
-            <span className="italic text-muted-foreground">{t('code.', 'código.')}</span>
+            <MaskLine>{t('More than', 'Mais do que')}</MaskLine>
+            <MaskLine delay={0.1} className="italic text-muted-foreground">{t('code.', 'código.')}</MaskLine>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
           {photos.map((photo, i) => (
@@ -100,9 +98,7 @@ const PersonalSection = () => {
               transition={{ delay: i * 0.1 }}
               className="bg-card border border-border rounded-xl p-6"
             >
-              <h3 className="font-mono-dm text-xs uppercase tracking-wider text-primary mb-3">
-                {t(card.titleEn, card.titlePt)}
-              </h3>
+              <ScrambleText as="h3" text={t(card.titleEn, card.titlePt)} className="font-mono-dm text-xs uppercase tracking-wider text-primary mb-3" />
               <p className="font-body font-light text-sm text-muted-foreground leading-relaxed">
                 {t(card.descEn, card.descPt)}
               </p>

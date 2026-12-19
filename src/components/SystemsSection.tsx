@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { ScrambleText } from '@/components/motion/ScrambleText';
+import { MaskLine } from '@/components/motion/MaskLine';
+import { Reveal } from '@/components/motion/Reveal';
 import { 
   Cpu, Cloud, Database, Code2, GraduationCap, 
   ExternalLink, Wifi, Server, Shield
@@ -55,27 +58,25 @@ const SystemsSection = () => {
   return (
     <section id="systems" className="py-24 md:py-32 bg-card/30">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <p className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4">
-            {t('Engineering Foundations', 'Fundamentos de Engenharia')}
-          </p>
+        <div className="mb-16">
+          <ScrambleText
+            as="p"
+            text={t('Engineering Foundations', 'Fundamentos de Engenharia')}
+            className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-4"
+          />
           <h2 className="font-display text-3xl md:text-5xl mb-4">
-            {t('Beyond AI products:', 'Além de produtos de IA:')}
-            <br />
-            <span className="italic text-muted-foreground">{t('systems thinking.', 'pensamento sistêmico.')}</span>
+            <MaskLine>{t('Beyond AI products:', 'Além de produtos de IA:')}</MaskLine>
+            <MaskLine delay={0.1} className="italic text-muted-foreground">{t('systems thinking.', 'pensamento sistêmico.')}</MaskLine>
           </h2>
-          <p className="font-body font-light text-muted-foreground max-w-2xl">
-            {t(
-              'Real engineering depth across the stack — from low-power embedded systems to cloud-scale distributed architectures.',
-              'Profundidade real de engenharia em toda a stack — de sistemas embarcados de baixo consumo a arquiteturas distribuídas em escala de nuvem.'
-            )}
-          </p>
-        </motion.div>
+          <Reveal delay={0.25}>
+            <p className="font-body font-light text-muted-foreground max-w-2xl">
+              {t(
+                'Real engineering depth across the stack — from low-power embedded systems to cloud-scale distributed architectures.',
+                'Profundidade real de engenharia em toda a stack — de sistemas embarcados de baixo consumo a arquiteturas distribuídas em escala de nuvem.'
+              )}
+            </p>
+          </Reveal>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           <motion.div
@@ -88,9 +89,7 @@ const SystemsSection = () => {
               <div className="p-2 rounded-lg bg-primary/10">
                 <Cpu className="w-5 h-5 text-primary" />
               </div>
-              <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Embedded & Edge Communication', 'Embarcado & Comunicação de Borda')}
-              </h3>
+              <ScrambleText as="h3" text={t('Embedded & Edge Communication', 'Embarcado & Comunicação de Borda')} className="font-mono-dm text-sm uppercase tracking-wider text-foreground" />
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
@@ -119,9 +118,7 @@ const SystemsSection = () => {
               <div className="p-2 rounded-lg bg-primary/10">
                 <Cloud className="w-5 h-5 text-primary" />
               </div>
-              <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Cloud & Isolated Execution', 'Cloud & Execução Isolada')}
-              </h3>
+              <ScrambleText as="h3" text={t('Cloud & Isolated Execution', 'Cloud & Execução Isolada')} className="font-mono-dm text-sm uppercase tracking-wider text-foreground" />
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
@@ -150,9 +147,7 @@ const SystemsSection = () => {
               <div className="p-2 rounded-lg bg-primary/10">
                 <Database className="w-5 h-5 text-primary" />
               </div>
-              <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Data Modeling & Persistence', 'Modelagem de Dados & Persistência')}
-              </h3>
+              <ScrambleText as="h3" text={t('Data Modeling & Persistence', 'Modelagem de Dados & Persistência')} className="font-mono-dm text-sm uppercase tracking-wider text-foreground" />
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
@@ -181,9 +176,7 @@ const SystemsSection = () => {
               <div className="p-2 rounded-lg bg-primary/10">
                 <Shield className="w-5 h-5 text-primary" />
               </div>
-              <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Security & Reliability', 'Segurança & Confiabilidade')}
-              </h3>
+              <ScrambleText as="h3" text={t('Security & Reliability', 'Segurança & Confiabilidade')} className="font-mono-dm text-sm uppercase tracking-wider text-foreground" />
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
@@ -209,9 +202,7 @@ const SystemsSection = () => {
           transition={{ delay: 0.4 }}
           className="mb-12"
         >
-          <h3 className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-6">
-            {t('Language Proficiency', 'Proficiência em Linguagens')}
-          </h3>
+          <ScrambleText as="h3" text={t('Language Proficiency', 'Proficiência em Linguagens')} className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-6" />
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
