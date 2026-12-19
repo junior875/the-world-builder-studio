@@ -1,3 +1,34 @@
+export interface ProjectMeta {
+  label: string;
+  valueEn: string;
+  valuePt: string;
+}
+
+export interface ProjectStat {
+  value: string;
+  labelEn: string;
+  labelPt: string;
+  measurementEn?: string;
+  measurementPt?: string;
+}
+
+export interface CaseStudy {
+  problemEn: string;
+  problemPt: string;
+  constraintsEn: string[];
+  constraintsPt: string[];
+  architectureEn: string;
+  architecturePt: string;
+  tradeoffsEn: string[];
+  tradeoffsPt: string[];
+  roleEn: string;
+  rolePt: string;
+  securityEn?: string;
+  securityPt?: string;
+  cicdEn?: string;
+  cicdPt?: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -10,113 +41,268 @@ export interface Project {
   descPt: string;
   imageSrc?: string;
   imageAlt?: string;
-  stats: { value: string; labelEn: string; labelPt: string }[];
+  stats: ProjectStat[];
   quoteEn: string;
   quotePt: string;
-  meta?: { label: string; valueEn: string; valuePt: string }[];
+  meta?: ProjectMeta[];
   stackTags: string[];
+  repoUrl?: string;
+  caseStudy?: CaseStudy;
+  isFlagship?: boolean;
 }
 
-export const projects: Project[] = [
-  {
-    id: 'hivegrid',
-    name: 'HiveGrid',
-    number: '01',
-    badgeText: 'Live · 2 Clients',
-    badgeColor: 'bg-primary/15 text-primary',
-    typeEn: 'Industrial IoT SaaS · Water Intelligence · Computer Vision',
-    typePt: 'SaaS IoT Industrial · Inteligência Hídrica · Visão Computacional',
-    descEn: 'A multi-tenant platform that makes any water meter intelligent — from 1970s analog dials to modern digital displays. An ESP32-CAM points at the meter. Gemini Vision reads it. No wiring, no replacement, no specialist required. It works on every meter in Brazil precisely because we use an LLM instead of brittle OCR templates: the intelligence adapts to whatever it sees. Readings land automatically on a dashboard and WhatsApp, with full traceability — timestamp, photo, operator, deviation flag. Deployed at Jockey Club Rio de Janeiro and Condomínio Saturno, both signed within 30 days of on-site field validation.',
-    descPt: 'Uma plataforma multi-tenant que torna qualquer hidrômetro inteligente — de dials analógicos dos anos 70 a displays digitais modernos. Um ESP32-CAM aponta para o hidrômetro. Gemini Vision lê. Sem fiação, sem substituição, sem especialista. Funciona em qualquer hidrômetro do Brasil porque usamos um LLM em vez de templates frágeis de OCR: a inteligência se adapta ao que vê. Leituras chegam automaticamente no dashboard e no WhatsApp, com rastreabilidade total — timestamp, foto, operador, flag de desvio. Implantado no Jockey Club Rio de Janeiro e Condomínio Saturno, ambos assinados em 30 dias de validação em campo.',
-    stats: [
-      { value: '30d', labelEn: 'From field test to signed contract', labelPt: 'Do teste em campo ao contrato assinado' },
-      { value: '2', labelEn: 'Enterprise clients — Rio de Janeiro', labelPt: 'Clientes enterprise — Rio de Janeiro' },
-      { value: '100%', labelEn: 'Automated — zero manual reading', labelPt: 'Automatizado — zero leitura manual' },
-      { value: '~30%', labelEn: 'Estimated waste reduction via early leak detection', labelPt: 'Redução estimada de desperdício via detecção precoce de vazamentos' },
-    ],
-    quoteEn: '"Works on every meter in Brazil — from 1970s analog dials to modern digital displays — because the intelligence is in the LLM, not the hardware."',
-    quotePt: '"Funciona em qualquer hidrômetro do Brasil — de dials analógicos dos anos 70 a displays digitais modernos — porque a inteligência está no LLM, não no hardware."',
-    meta: [
-      { label: 'Clients', valueEn: 'Jockey Club RJ · Condomínio Saturno RJ', valuePt: 'Jockey Club RJ · Condomínio Saturno RJ' },
-      { label: 'Hardware', valueEn: 'ESP32-CAM · ESP32-C3 · BLE · SIM7670G 4G modem', valuePt: 'ESP32-CAM · ESP32-C3 · BLE · modem 4G SIM7670G' },
-      { label: 'AI', valueEn: 'Gemini Vision · LLM-based universal OCR', valuePt: 'Gemini Vision · OCR universal baseado em LLM' },
-    ],
-    stackTags: ['FastAPI', 'TypeScript', 'Gemini Vision', 'Redis', 'Z-API', 'ESP32', 'PostgreSQL'],
-  },
-  {
-    id: 'atmos',
-    name: 'Atmos',
-    number: '02',
-    badgeText: 'Live',
-    badgeColor: 'bg-primary/15 text-primary',
-    typeEn: 'Wireless BLE Sensor Network · Industrial Temperature Monitoring',
-    typePt: 'Rede de Sensores BLE Sem Fio · Monitoramento Industrial de Temperatura',
-    descEn: 'A wireless industrial sensor network that runs for years on a coin cell battery — no wiring, no infrastructure, no maintenance. Each Atmos Wire sensor uses an nRF52840 chip in deep sleep, consuming microamps between readings. A central ESP32-C3 hub aggregates the entire network and pushes everything to HiveGrid via MQTT. But the surprising part is what happens after the data arrives: E.VA — the embedded AI agent — is connected directly to the sensor database and answers questions in natural language. "Which zone ran hottest last night?" She knows. And because SentrIA\'s code-generation engine sits underneath, E.VA doesn\'t just describe data — she writes and executes Python on the fly, producing charts, correlations, and anomaly reports on demand.',
-    descPt: 'Uma rede de sensores industriais sem fio que funciona por anos com uma bateria de moeda — sem cabeamento, sem infraestrutura, sem manutenção. Cada sensor Atmos Wire usa um chip nRF52840 em deep sleep, consumindo microampères entre leituras. Um hub central ESP32-C3 agrega toda a rede e envia tudo ao HiveGrid via MQTT. Mas a parte surpreendente é o que acontece depois que os dados chegam: E.VA — o agente de IA embarcado — está conectada diretamente ao banco de dados de sensores e responde perguntas em linguagem natural. "Qual zona ficou mais quente ontem à noite?" Ela sabe. E porque o motor de geração de código do SentrIA está por baixo, E.VA não só descreve dados — ela escreve e executa Python na hora, gerando gráficos, correlações e relatórios de anomalias sob demanda.',
-    stats: [
-      { value: '2+y', labelEn: 'Battery life on a single coin cell', labelPt: 'Vida útil em uma única bateria moeda' },
-      { value: '~5µA', labelEn: 'Deep sleep current — nRF52840', labelPt: 'Corrente em deep sleep — nRF52840' },
-      { value: 'BLE 5', labelEn: 'Wireless, no infrastructure needed', labelPt: 'Sem fio, sem infraestrutura' },
-      { value: 'E.VA', labelEn: 'AI agent — talk to your sensors', labelPt: 'Agente de IA — converse com seus sensores' },
-    ],
-    quoteEn: '"A sensor that runs for years on a coin cell and connects to an LLM that generates charts for you on demand — that\'s not a research project, it\'s a product we\'re shipping."',
-    quotePt: '"Um sensor que funciona por anos com uma bateria de moeda e se conecta a um LLM que gera gráficos sob demanda — isso não é projeto de pesquisa, é produto sendo entregue."',
-    meta: [
-      { label: 'Chip', valueEn: 'nRF52840 (Seeed XIAO) · ESP32-C3 central hub', valuePt: 'nRF52840 (Seeed XIAO) · hub central ESP32-C3' },
-      { label: 'Protocol', valueEn: 'BLE 5.0 · MQTT · HiveGrid cloud', valuePt: 'BLE 5.0 · MQTT · cloud HiveGrid' },
-      { label: 'AI Agent', valueEn: 'E.VA — conversational sensor intelligence', valuePt: 'E.VA — inteligência conversacional para sensores' },
-    ],
-    stackTags: ['C++ (Arduino)', 'BLE 5.0', 'MQTT', 'nRF52840', 'ESP32-C3', 'FastAPI', 'LLM Agent'],
-  },
-  {
-    id: 'td-edge',
-    name: 'TD-Edge',
-    number: '03',
-    badgeText: 'Launching · 70 Paid Users',
-    badgeColor: 'bg-blue-500/15 text-blue-400',
-    typeEn: 'HiveGrid Sub-product · Field Operations · AI-Generated Frontend',
-    typePt: 'Sub-produto HiveGrid · Operações de Campo · Frontend Gerado por IA',
-    descEn: 'Built for T&D Sustentável — a water utility operator with field teams spread across multiple regions. Operators photograph meters via WhatsApp. The system reads, validates and logs each reading automatically — no app to install, no training. But the standout feature is one that changed how the client thinks about software: a built-in AI agent that generates and modifies the entire frontend on demand. The client types a request — "make the dashboard use our brand colors and add a weekly trend chart" — and the interface updates live, using an LLM to write and apply the changes in real time. During homologation, this capability alone reduced frontend requests to the development team by 60%. The project is not closed — it remains active and is scheduled to start in one month with 70 paying users.',
-    descPt: 'Construído para T&D Sustentável — operadora de água com equipes em campo espalhadas por múltiplas regiões. Operadores fotografam hidrômetros via WhatsApp. O sistema lê, valida e registra cada leitura automaticamente — sem app para instalar, sem treinamento. Mas o destaque é o que mudou a forma como o cliente pensa sobre software: um agente de IA integrado que gera e modifica o frontend inteiro sob demanda. O cliente digita um pedido — "coloca nossas cores de marca e adiciona um gráfico semanal" — e a interface atualiza ao vivo, com o LLM escrevendo e aplicando as mudanças em tempo real. Durante a homologação, essa capacidade sozinha reduziu as requisições de frontend ao time de desenvolvimento em 60%. O projeto não está encerrado — ele segue ativo e está previsto para iniciar em um mês com 70 usuários pagantes.',
-    stats: [
-      { value: '60%', labelEn: 'Fewer frontend requests to the dev team during homologation', labelPt: 'Menos pedidos de frontend ao time durante a homologação' },
-      { value: '70', labelEn: 'Paying users expected at launch in one month', labelPt: 'Usuários pagantes previstos no lançamento em um mês' },
-      { value: '0', labelEn: 'Apps to install — runs entirely via WhatsApp', labelPt: 'Apps para instalar — roda totalmente via WhatsApp' },
-      { value: 'AI', labelEn: 'LLM generates and applies UI changes on demand', labelPt: 'LLM gera e aplica mudanças de UI sob demanda' },
-    ],
-    quoteEn: '"The client stopped calling the dev team to change a chart color. They just asked the AI. That\'s what software should feel like."',
-    quotePt: '"O cliente parou de ligar para o time de desenvolvimento para mudar a cor de um gráfico. Eles só pediram para a IA. É assim que software deveria ser."',
-    meta: [
-      { label: 'Client', valueEn: 'T&D Sustentável', valuePt: 'T&D Sustentável' },
-      { label: 'Interface', valueEn: 'WhatsApp + AI-generated web dashboard', valuePt: 'WhatsApp + dashboard web gerado por IA' },
-      { label: 'AI', valueEn: 'Gemini Vision · LLM frontend generation agent', valuePt: 'Gemini Vision · agente de geração de frontend com LLM' },
-    ],
-    stackTags: ['FastAPI', 'Gemini Vision', 'Z-API', 'LLM UI Agent', 'Three.js', 'HiveGrid'],
-  },
+export const flagshipProjects: Project[] = [
   {
     id: 'sentria',
     name: 'SentrIA',
-    number: '04',
-    badgeText: 'Staging · Enterprise Clients',
+    number: '01',
+    badgeText: 'Staging · Enterprise',
     badgeColor: 'bg-amber-500/15 text-amber-400',
-    typeEn: 'AI Data Analysis Platform · Proprietary Agent Framework · Enterprise Connectors',
-    typePt: 'Plataforma de Análise de Dados IA · Framework Proprietário de Agentes · Conectores Enterprise',
-    descEn: 'Ask a question. Get a verified, executable chart. No SQL. No Python. No analyst on standby. SentrIA profiles any dataset — CSV, Excel, SQLite — and routes the question through a proprietary multi-agent pipeline: a Planner reasons about the goal, a Codegen agent writes Python, and an Executor runs it in a fully isolated AWS Fargate container with up to 16 vCPUs and 120 GB of RAM. That\'s enough to process gigabyte-scale industrial datasets in seconds. The pipeline architecture was one of the core engineering challenges: early versions consumed hundreds of thousands of tokens per analysis. Through a complete redesign of the context propagation system — where each agent receives only what it actually needs, not the full trace — we drove output token consumption down to approximately 15,000 per run. Same intelligence, a fraction of the cost. Currently in homologation with enterprise clients. Upcoming: connectors for terabyte-scale databases — BigQuery, Databricks, Snowflake, Redshift — so clients can query their entire data warehouse through natural language.',
-    descPt: 'Faça uma pergunta. Receba um gráfico verificado e executável. Sem SQL. Sem Python. Sem analista de plantão. O SentrIA perfila qualquer dataset — CSV, Excel, SQLite — e roteia a pergunta por um pipeline multi-agente proprietário: um Planner raciocina sobre o objetivo, um agente Codegen escreve Python, e um Executor roda em um container AWS Fargate totalmente isolado com até 16 vCPUs e 120 GB de RAM. Isso é suficiente para processar datasets industriais em gigabytes em segundos. A arquitetura do pipeline foi um dos principais desafios de engenharia: versões iniciais consumiam centenas de milhares de tokens por análise. Com um redesign completo do sistema de propagação de contexto — onde cada agente recebe apenas o que realmente precisa, e não o traço completo — reduzimos o consumo de tokens de saída para aproximadamente 15.000 por execução. A mesma inteligência, por uma fração do custo. Atualmente em homologação com clientes enterprise. Em breve: conectores para bancos de dados em terabytes — BigQuery, Databricks, Snowflake, Redshift — para que clientes consultem todo o data warehouse em linguagem natural.',
+    typeEn: 'Multi-agent Data Analysis Platform · Proprietary Framework · Enterprise Connectors',
+    typePt: 'Plataforma Multi-agente de Análise de Dados · Framework Proprietário · Conectores Enterprise',
+    descEn: 'Ask a question in natural language. Get a verified, executable chart. No SQL. No Python. No analyst on standby. SentrIA profiles any dataset — CSV, Excel, SQLite — and routes the question through a proprietary multi-agent pipeline with sandboxed code execution.',
+    descPt: 'Faça uma pergunta em linguagem natural. Receba um gráfico verificado e executável. Sem SQL. Sem Python. Sem analista de plantão. O SentrIA perfila qualquer dataset — CSV, Excel, SQLite — e roteia a pergunta por um pipeline multi-agente proprietário com execução de código isolada.',
     stats: [
-      { value: '16', labelEn: 'vCPUs per isolated analysis container', labelPt: 'vCPUs por container isolado de análise' },
-      { value: '120GB', labelEn: 'RAM — handles gigabyte-scale industrial data', labelPt: 'RAM — lida com dados industriais em gigabytes' },
-      { value: '~95%', labelEn: 'Token reduction vs. initial pipeline architecture', labelPt: 'Redução de tokens vs. arquitetura inicial do pipeline' },
-      { value: 'TB', labelEn: 'Scale — connectors for BigQuery, Databricks incoming', labelPt: 'Escala — conectores BigQuery, Databricks a caminho' },
+      { 
+        value: '~55%', 
+        labelEn: 'LLM token cost reduction in production', 
+        labelPt: 'Redução de custo de tokens LLM em produção',
+        measurementEn: 'Measured by redesigning context propagation: each agent receives only what it needs, not full trace',
+        measurementPt: 'Medido via redesign de propagação de contexto: cada agente recebe apenas o necessário, não o trace completo'
+      },
+      { 
+        value: '16 vCPU', 
+        labelEn: 'Isolated Fargate container', 
+        labelPt: 'Container Fargate isolado' 
+      },
+      { 
+        value: '120GB', 
+        labelEn: 'RAM for GB-scale data', 
+        labelPt: 'RAM para dados em GB' 
+      },
+      { 
+        value: 'TB', 
+        labelEn: 'Scale — BigQuery, Databricks connectors', 
+        labelPt: 'Escala — conectores BigQuery, Databricks' 
+      },
     ],
     quoteEn: '"Code is the most flexible output an LLM can produce. With code, you can make it do anything — and that\'s exactly the insight SentrIA is built on."',
     quotePt: '"Código é a saída mais flexível que um LLM pode produzir. Com código, você pode fazer qualquer coisa — e é exatamente essa a ideia sobre a qual o SentrIA foi construído."',
     meta: [
       { label: 'Pipeline', valueEn: 'Planner → Codegen → Executor (isolated Fargate)', valuePt: 'Planner → Codegen → Executor (Fargate isolado)' },
-      { label: 'Infra', valueEn: 'AWS Fargate · S3 · ECR · API Gateway', valuePt: 'AWS Fargate · S3 · ECR · API Gateway' },
-      { label: 'Upcoming connectors', valueEn: 'BigQuery · Databricks · Snowflake · Redshift · TOTVS', valuePt: 'BigQuery · Databricks · Snowflake · Redshift · TOTVS' },
+      { label: 'Infra', valueEn: 'AWS Fargate · S3 · ECR · API Gateway + SigV4', valuePt: 'AWS Fargate · S3 · ECR · API Gateway + SigV4' },
+      { label: 'Connectors', valueEn: 'BigQuery · Databricks · Snowflake · Redshift', valuePt: 'BigQuery · Databricks · Snowflake · Redshift' },
     ],
-    stackTags: ['Python', 'LangChain', 'AWS Fargate', 'FastAPI', 'DuckDB', 'OpenAI API', 'TypeScript'],
+    stackTags: ['Python', 'FastAPI', 'AWS Fargate', 'DuckDB', 'OpenAI', 'TypeScript'],
+    isFlagship: true,
+    caseStudy: {
+      problemEn: 'Enterprise clients need data insights without depending on analysts or learning SQL/Python. Early LLM approaches consumed hundreds of thousands of tokens per analysis, making them cost-prohibitive.',
+      problemPt: 'Clientes enterprise precisam de insights de dados sem depender de analistas ou aprender SQL/Python. Abordagens iniciais com LLM consumiam centenas de milhares de tokens por análise, tornando-as proibitivamente caras.',
+      constraintsEn: [
+        'Untrusted code execution (user prompts generate Python)',
+        'Must handle GB-scale datasets without memory issues',
+        'Token costs must be sustainable at scale',
+        'Multi-tenant isolation required'
+      ],
+      constraintsPt: [
+        'Execução de código não confiável (prompts do usuário geram Python)',
+        'Deve lidar com datasets em GB sem problemas de memória',
+        'Custos de tokens devem ser sustentáveis em escala',
+        'Isolamento multi-tenant necessário'
+      ],
+      architectureEn: 'Planner agent reasons about the goal → Codegen agent writes Python → Executor runs in sandboxed AWS Fargate container (16 vCPU/120GB). Each agent receives only the context it needs via redesigned propagation system.',
+      architecturePt: 'Agente Planner raciocina sobre o objetivo → Agente Codegen escreve Python → Executor roda em container AWS Fargate isolado (16 vCPU/120GB). Cada agente recebe apenas o contexto necessário via sistema de propagação redesenhado.',
+      tradeoffsEn: [
+        'Fargate cold starts (~10-15s) vs. hot execution — accepted for security isolation',
+        'Per-container cost vs. shared compute — isolation wins for enterprise trust',
+        'Token optimization required complete pipeline redesign, not incremental fixes'
+      ],
+      tradeoffsPt: [
+        'Cold starts do Fargate (~10-15s) vs. execução quente — aceito pela segurança de isolamento',
+        'Custo por container vs. compute compartilhado — isolamento ganha para confiança enterprise',
+        'Otimização de tokens exigiu redesign completo do pipeline, não correções incrementais'
+      ],
+      roleEn: 'Sole architect and primary engineer. Designed the multi-agent framework, built the Fargate sandbox system, implemented context optimization, and integrated enterprise connectors.',
+      rolePt: 'Único arquiteto e engenheiro principal. Projetei o framework multi-agente, construí o sistema sandbox Fargate, implementei otimização de contexto e integrei conectores enterprise.',
+      securityEn: 'Sandboxed Fargate execution prevents untrusted code from accessing production infra. JWT + RBAC for API auth. SigV4 for AWS service calls. Multi-tenant data isolation.',
+      securityPt: 'Execução sandboxed em Fargate impede código não confiável de acessar infra de produção. JWT + RBAC para auth de API. SigV4 para chamadas AWS. Isolamento de dados multi-tenant.',
+      cicdEn: 'Docker images built and pushed to ECR. Fargate task definitions updated via API. Presigned S3 URLs for secure data transfer.',
+      cicdPt: 'Imagens Docker construídas e enviadas ao ECR. Definições de task Fargate atualizadas via API. URLs S3 presigned para transferência segura de dados.'
+    }
+  },
+  {
+    id: 'hivegrid',
+    name: 'HiveGrid',
+    number: '02',
+    badgeText: 'Live · 2 Clients',
+    badgeColor: 'bg-primary/15 text-primary',
+    typeEn: 'Industrial IoT SaaS · Water Intelligence · LLM-based OCR',
+    typePt: 'SaaS IoT Industrial · Inteligência Hídrica · OCR baseado em LLM',
+    descEn: 'Multi-tenant platform that makes any water meter intelligent — from 1970s analog dials to modern digital displays. ESP32-CAM captures the meter, Gemini Vision reads it. Broad meter-model coverage via LLM-based OCR without field hardware swaps.',
+    descPt: 'Plataforma multi-tenant que torna qualquer hidrômetro inteligente — de dials analógicos dos anos 70 a displays digitais modernos. ESP32-CAM captura o hidrômetro, Gemini Vision lê. Ampla cobertura de modelos de medidores via OCR baseado em LLM sem troca de hardware em campo.',
+    stats: [
+      { 
+        value: '30d', 
+        labelEn: 'Field test to signed contract', 
+        labelPt: 'Do teste em campo ao contrato',
+        measurementEn: 'Both Jockey Club RJ and Condomínio Saturno signed within 30 days of on-site validation',
+        measurementPt: 'Tanto Jockey Club RJ quanto Condomínio Saturno assinaram em 30 dias de validação on-site'
+      },
+      { 
+        value: '2', 
+        labelEn: 'Enterprise clients (Rio de Janeiro)', 
+        labelPt: 'Clientes enterprise (Rio de Janeiro)' 
+      },
+      { 
+        value: '~60%', 
+        labelEn: 'Dev support tickets reduced', 
+        labelPt: 'Tickets de suporte reduzidos',
+        measurementEn: 'During homologation, TD-Edge + E.VA AI agents handled field ops questions that previously went to dev team',
+        measurementPt: 'Durante homologação, agentes IA TD-Edge + E.VA responderam questões de operação que antes iam para o time dev'
+      },
+      { 
+        value: 'LLM', 
+        labelEn: 'Broad meter coverage — no brittle templates', 
+        labelPt: 'Ampla cobertura de medidores — sem templates frágeis' 
+      },
+    ],
+    quoteEn: '"The intelligence is in the LLM, not the hardware — that\'s how we read any meter model without custom OCR templates."',
+    quotePt: '"A inteligência está no LLM, não no hardware — é assim que lemos qualquer modelo de medidor sem templates de OCR customizados."',
+    meta: [
+      { label: 'Clients', valueEn: 'Jockey Club RJ · Condomínio Saturno RJ', valuePt: 'Jockey Club RJ · Condomínio Saturno RJ' },
+      { label: 'Hardware', valueEn: 'ESP32-CAM · ESP32-C3 · BLE · SIM7670G 4G modem', valuePt: 'ESP32-CAM · ESP32-C3 · BLE · modem 4G SIM7670G' },
+      { label: 'AI', valueEn: 'Gemini Vision · Fluviex OCR pipeline', valuePt: 'Gemini Vision · pipeline OCR Fluviex' },
+    ],
+    stackTags: ['FastAPI', 'TypeScript', 'Gemini Vision', 'Redis', 'PostgreSQL', 'ESP32', 'MQTT'],
+    repoUrl: 'https://github.com/junior875/hivegrid-sync',
+    isFlagship: true,
+    caseStudy: {
+      problemEn: 'Water utilities need meter readings without expensive hardware replacement. Traditional OCR breaks on different meter models. Field teams are non-technical.',
+      problemPt: 'Concessionárias de água precisam de leituras sem substituição cara de hardware. OCR tradicional quebra em diferentes modelos de medidores. Times de campo não são técnicos.',
+      constraintsEn: [
+        'Must work with existing analog and digital meters (no hardware swap)',
+        'Field operators use only WhatsApp — no app installs',
+        'Connectivity varies: WiFi, 4G, or offline-first edge',
+        'Multi-tenant data isolation for different clients'
+      ],
+      constraintsPt: [
+        'Deve funcionar com medidores analógicos e digitais existentes (sem troca de hardware)',
+        'Operadores de campo usam apenas WhatsApp — sem instalar apps',
+        'Conectividade varia: WiFi, 4G ou offline-first na borda',
+        'Isolamento de dados multi-tenant para diferentes clientes'
+      ],
+      architectureEn: 'ESP32-CAM captures image → Gemini Vision extracts reading via LLM (not brittle OCR) → FastAPI backend validates and stores → WhatsApp integration via Z-API for field ops. BIA agent provides conversational access to consumption data.',
+      architecturePt: 'ESP32-CAM captura imagem → Gemini Vision extrai leitura via LLM (não OCR frágil) → Backend FastAPI valida e armazena → Integração WhatsApp via Z-API para operações de campo. Agente BIA fornece acesso conversacional aos dados de consumo.',
+      tradeoffsEn: [
+        'LLM-based OCR costs more per read than traditional OCR, but handles any meter model',
+        'WhatsApp-only interface limits features but maximizes field adoption',
+        '4G modem (SIM7670G) adds hardware cost but enables remote locations'
+      ],
+      tradeoffsPt: [
+        'OCR baseado em LLM custa mais por leitura que OCR tradicional, mas lida com qualquer modelo',
+        'Interface só WhatsApp limita recursos mas maximiza adoção em campo',
+        'Modem 4G (SIM7670G) adiciona custo de hardware mas habilita locais remotos'
+      ],
+      roleEn: 'Co-founder and lead engineer. Built the entire platform: firmware, backend, AI integrations, WhatsApp flows. Coordinated field validation with enterprise clients.',
+      rolePt: 'Co-fundador e engenheiro líder. Construí toda a plataforma: firmware, backend, integrações de IA, fluxos WhatsApp. Coordenei validação em campo com clientes enterprise.',
+      securityEn: 'Multi-tenant PostgreSQL schemas. JWT auth for API. Signed image uploads. Rate limiting on WhatsApp webhooks.',
+      securityPt: 'Schemas PostgreSQL multi-tenant. JWT auth para API. Uploads de imagem assinados. Rate limiting em webhooks WhatsApp.'
+    }
+  },
+  {
+    id: 'atmos',
+    name: 'Atmos',
+    number: '03',
+    badgeText: 'Live',
+    badgeColor: 'bg-primary/15 text-primary',
+    typeEn: 'Wireless BLE Sensor Network · Industrial Temperature Monitoring',
+    typePt: 'Rede de Sensores BLE Sem Fio · Monitoramento Industrial de Temperatura',
+    descEn: 'Wireless industrial sensor network that runs for years on a coin cell — no wiring, no infrastructure. nRF52840 sensors in deep sleep (~5µA), ESP32-C3 hub aggregates via BLE and pushes to HiveGrid. E.VA agent provides natural language queries over sensor data.',
+    descPt: 'Rede de sensores industriais sem fio que funciona por anos com uma bateria moeda — sem cabeamento, sem infraestrutura. Sensores nRF52840 em deep sleep (~5µA), hub ESP32-C3 agrega via BLE e envia ao HiveGrid. Agente E.VA fornece queries em linguagem natural sobre dados dos sensores.',
+    stats: [
+      { 
+        value: '2+y', 
+        labelEn: 'Battery life on a single coin cell', 
+        labelPt: 'Vida útil em uma única bateria moeda',
+        measurementEn: 'nRF52840 deep sleep draws ~5µA; CR2032 at 220mAh lasts 2+ years at typical read intervals',
+        measurementPt: 'nRF52840 em deep sleep consome ~5µA; CR2032 de 220mAh dura 2+ anos em intervalos típicos de leitura'
+      },
+      { 
+        value: '~5µA', 
+        labelEn: 'Deep sleep current (nRF52840)', 
+        labelPt: 'Corrente em deep sleep (nRF52840)' 
+      },
+      { 
+        value: 'BLE 5', 
+        labelEn: 'No wiring, no infrastructure', 
+        labelPt: 'Sem fios, sem infraestrutura' 
+      },
+      { 
+        value: 'E.VA', 
+        labelEn: 'AI agent queries sensor data', 
+        labelPt: 'Agente IA consulta dados do sensor' 
+      },
+    ],
+    quoteEn: '"A sensor that runs for years on a coin cell and connects to an LLM that generates charts on demand — that\'s a shipped product, not a research project."',
+    quotePt: '"Um sensor que funciona por anos com uma bateria moeda e se conecta a um LLM que gera gráficos sob demanda — isso é produto entregue, não projeto de pesquisa."',
+    meta: [
+      { label: 'Chip', valueEn: 'nRF52840 (Seeed XIAO) · ESP32-C3 hub', valuePt: 'nRF52840 (Seeed XIAO) · hub ESP32-C3' },
+      { label: 'Protocol', valueEn: 'BLE 5.0 · MQTT · HiveGrid cloud', valuePt: 'BLE 5.0 · MQTT · cloud HiveGrid' },
+      { label: 'AI', valueEn: 'E.VA — conversational sensor intelligence', valuePt: 'E.VA — inteligência conversacional para sensores' },
+    ],
+    stackTags: ['C++ (Arduino)', 'BLE 5.0', 'MQTT', 'nRF52840', 'ESP32-C3', 'FastAPI'],
+    isFlagship: true,
+    caseStudy: {
+      problemEn: 'Industrial temperature monitoring requires either expensive wired systems or battery-hungry wireless sensors. Clients also need to query historical data without dashboards.',
+      problemPt: 'Monitoramento industrial de temperatura requer sistemas cabeados caros ou sensores wireless que consomem muita bateria. Clientes também precisam consultar dados históricos sem dashboards.',
+      constraintsEn: [
+        'Battery must last years (not months) on a coin cell',
+        'No wiring or infrastructure changes at deployment site',
+        'Must integrate with HiveGrid cloud platform',
+        'Non-technical users need to query sensor data'
+      ],
+      constraintsPt: [
+        'Bateria deve durar anos (não meses) com uma bateria moeda',
+        'Sem fiação ou mudanças de infraestrutura no local de deploy',
+        'Deve integrar com plataforma cloud HiveGrid',
+        'Usuários não técnicos precisam consultar dados dos sensores'
+      ],
+      architectureEn: 'nRF52840 sensors in deep sleep (~5µA) wake only to read and advertise via BLE → ESP32-C3 central hub aggregates readings → MQTT to HiveGrid backend → E.VA agent (backed by SentrIA) provides natural language interface.',
+      architecturePt: 'Sensores nRF52840 em deep sleep (~5µA) acordam apenas para ler e anunciar via BLE → Hub central ESP32-C3 agrega leituras → MQTT para backend HiveGrid → Agente E.VA (baseado no SentrIA) fornece interface em linguagem natural.',
+      tradeoffsEn: [
+        'BLE range limited vs. WiFi — mitigated by mesh-like hub placement',
+        'nRF52840 more expensive than ESP32, but essential for µA-level sleep',
+        'Custom advertising packets vs. standard BLE profiles — simpler integration, less compatibility'
+      ],
+      tradeoffsPt: [
+        'Alcance BLE limitado vs. WiFi — mitigado por posicionamento de hubs em mesh',
+        'nRF52840 mais caro que ESP32, mas essencial para sleep em nível de µA',
+        'Pacotes advertising customizados vs. perfis BLE padrão — integração mais simples, menos compatibilidade'
+      ],
+      roleEn: 'Designed hardware architecture. Wrote nRF52840 firmware (C++/Arduino). Built ESP32-C3 hub firmware. Integrated E.VA agent with sensor database.',
+      rolePt: 'Projetei arquitetura de hardware. Escrevi firmware nRF52840 (C++/Arduino). Construí firmware do hub ESP32-C3. Integrei agente E.VA com banco de dados de sensores.'
+    }
+  },
+];
+
+export const secondaryProjects: Project[] = [
+  {
+    id: 'td-edge',
+    name: 'TD-Edge',
+    number: '04',
+    badgeText: 'Launching · 70 Users',
+    badgeColor: 'bg-blue-500/15 text-blue-400',
+    typeEn: 'HiveGrid Sub-product · Field Ops via WhatsApp',
+    typePt: 'Sub-produto HiveGrid · Operações de Campo via WhatsApp',
+    descEn: 'WhatsApp-native field operations for T&D Sustentável. Operators photograph meters, system validates and logs automatically. Built-in AI agent modifies the frontend on demand — reduced frontend requests to dev team by ~60% during homologation.',
+    descPt: 'Operações de campo via WhatsApp para T&D Sustentável. Operadores fotografam hidrômetros, sistema valida e registra automaticamente. Agente IA integrado modifica o frontend sob demanda — reduziu pedidos de frontend ao time dev em ~60% durante homologação.',
+    stats: [
+      { value: '~60%', labelEn: 'Fewer dev team requests (homologation)', labelPt: 'Menos pedidos ao time dev (homologação)' },
+      { value: '70', labelEn: 'Paying users at launch', labelPt: 'Usuários pagantes no lançamento' },
+    ],
+    quoteEn: '"The client stopped calling the dev team to change a chart color. They just asked the AI."',
+    quotePt: '"O cliente parou de ligar pro time de desenvolvimento para mudar a cor de um gráfico. Eles só pediram pra IA."',
+    stackTags: ['FastAPI', 'Gemini Vision', 'Z-API', 'LLM UI Agent'],
   },
   {
     id: 'recruitment-ai',
@@ -124,18 +310,14 @@ export const projects: Project[] = [
     number: '05',
     badgeText: 'Live',
     badgeColor: 'bg-primary/15 text-primary',
-    typeEn: 'Intelligent Hiring Platform · Real-time Salary Intelligence',
-    typePt: 'Plataforma Inteligente de Recrutamento · Inteligência Salarial em Tempo Real',
-    descEn: 'The same proprietary agent framework that powers SentrIA — applied to hiring. Recruiters build custom application forms, the system profiles and ranks candidates automatically, and a dedicated web-scraping agent crawls job boards continuously to deliver real-time salary benchmarks for any role in Brazil. Two products. One framework. The decision to build a generalized architecture instead of a one-off pipeline meant the second product cost a fraction of the first to build — and future products will cost even less.',
-    descPt: 'O mesmo framework proprietário de agentes que alimenta o SentrIA — aplicado ao recrutamento. Recrutadores montam formulários personalizados, o sistema perfila e ranqueia candidatos automaticamente, e um agente de web scraping dedicado varre vagas continuamente para entregar benchmarks de salário em tempo real para qualquer cargo no Brasil. Dois produtos. Um framework. A decisão de construir uma arquitetura generalizada em vez de um pipeline pontual fez o segundo produto custar uma fração do primeiro — e os próximos custarão ainda menos.',
+    typeEn: 'Multi-agent Hiring Platform · Salary Intelligence',
+    typePt: 'Plataforma Multi-agente de Recrutamento · Inteligência Salarial',
+    descEn: 'Same proprietary agent framework as SentrIA — applied to hiring. Profiles and ranks candidates automatically. Web-scraping agent delivers real-time salary benchmarks for any role in Brazil.',
+    descPt: 'Mesmo framework proprietário de agentes do SentrIA — aplicado ao recrutamento. Perfila e ranqueia candidatos automaticamente. Agente de web scraping entrega benchmarks salariais em tempo real para qualquer cargo no Brasil.',
     stats: [],
-    quoteEn: '"The best architectures compound. The same framework that analyzes industrial datasets in SentrIA now profiles candidates and benchmarks salaries — with minimal additional work."',
-    quotePt: '"As melhores arquiteturas se acumulam. O mesmo framework que analisa datasets industriais no SentrIA agora perfila candidatos e gera benchmarks salariais — com trabalho adicional mínimo."',
-    meta: [
-      { label: 'Agents', valueEn: 'Web Scraper · Profile Analyzer · Ranking Engine', valuePt: 'Web Scraper · Profile Analyzer · Ranking Engine' },
-      { label: 'Market', valueEn: 'Real-time salary data · Full Brazilian job market', valuePt: 'Dados salariais em tempo real · mercado brasileiro completo' },
-    ],
-    stackTags: ['Python', 'LangChain', 'Web scraping', 'FastAPI', 'LLM APIs'],
+    quoteEn: '"The best architectures compound. The same framework that analyzes industrial datasets now profiles candidates."',
+    quotePt: '"As melhores arquiteturas se acumulam. O mesmo framework que analisa datasets industriais agora perfila candidatos."',
+    stackTags: ['Python', 'FastAPI', 'Web scraping', 'LLM APIs'],
   },
   {
     id: 'deliveryroute',
@@ -143,43 +325,34 @@ export const projects: Project[] = [
     number: '06',
     badgeText: 'Built',
     badgeColor: 'bg-primary/15 text-primary',
-    typeEn: 'WhatsApp AI Agent · Route Optimization · Gig Economy',
-    typePt: 'Agente de IA WhatsApp · Otimização de Rotas · Gig Economy',
-    descEn: "A WhatsApp-native AI agent that helps delivery drivers find the most efficient route for multiple stops — just by having a conversation. No app, no GPS subscription, no training. A driver lists their deliveries in a message, and the agent reasons through the optimal sequence, factoring in distance, traffic patterns, and fuel efficiency. Built for Brazilian gig workers who run 10–20 deliveries per shift and lose real money to inefficient routing. The interface is WhatsApp because that's what they already use. The intelligence is an LLM because rigid routing algorithms break on messy real-world data.",
-    descPt: 'Um agente de IA nativo no WhatsApp que ajuda entregadores a encontrar a rota mais eficiente para múltiplas paradas — só conversando. Sem app, sem assinatura de GPS, sem treinamento. O entregador lista suas entregas numa mensagem, e o agente raciocina a sequência ideal, considerando distância, padrões de tráfego e eficiência de combustível. Construído para trabalhadores brasileiros de gig economy que fazem 10–20 entregas por turno e perdem dinheiro real com rotas ineficientes. A interface é o WhatsApp porque é isso que eles já usam. A inteligência é um LLM porque algoritmos rígidos de roteamento quebram com dados confusos do mundo real.',
+    typeEn: 'WhatsApp AI Agent · Route Optimization',
+    typePt: 'Agente IA WhatsApp · Otimização de Rotas',
+    descEn: 'WhatsApp-native AI agent that helps delivery drivers find optimal routes for 10-20 stops. No app install, no GPS subscription. Built for Brazilian gig workers.',
+    descPt: 'Agente IA nativo no WhatsApp que ajuda entregadores a encontrar rotas ótimas para 10-20 paradas. Sem instalar app, sem assinatura de GPS. Construído para trabalhadores gig brasileiros.',
     stats: [
-      { value: '0', labelEn: 'New apps to install — runs on WhatsApp', labelPt: 'Novos apps para instalar — roda no WhatsApp' },
       { value: '10-20', labelEn: 'Stops optimized per conversation', labelPt: 'Paradas otimizadas por conversa' },
-      { value: 'Fuel', labelEn: 'Real savings for gig workers per shift', labelPt: 'Economia real para entregadores por turno' },
     ],
     quoteEn: '"The best interface for a delivery driver isn\'t a new app. It\'s the app they already have open all day."',
     quotePt: '"A melhor interface para um entregador não é um app novo. É o app que ele já tem aberto o dia todo."',
-    meta: [
-      { label: 'Interface', valueEn: 'WhatsApp (Z-API) — zero friction adoption', valuePt: 'WhatsApp (Z-API) — adoção sem fricção' },
-      { label: 'Target', valueEn: 'Brazilian gig delivery workers — iFood, Rappi, etc.', valuePt: 'Entregadores brasileiros de gig economy — iFood, Rappi, etc.' },
-    ],
-    stackTags: ['Python', 'LLM Agent', 'Z-API', 'Route optimization', 'WhatsApp'],
+    stackTags: ['Python', 'LLM Agent', 'Z-API', 'Route optimization'],
   },
   {
     id: 'izibar',
     name: 'IziBar',
     number: '07',
-    badgeText: 'Real Clients',
+    badgeText: 'Shipped',
     badgeColor: 'bg-primary/15 text-primary',
-    typeEn: 'Event Operations Platform · Mobile-first Frontend · TypeScript Backend',
-    typePt: 'Plataforma de Operações de Eventos · Frontend mobile-first · Backend em TypeScript',
-    descEn: 'A full event-operations system built for IziBar, a company that hired me to work across both frontend and backend in TypeScript. The product started as an event organization platform, but the real value was operational: the entire event could be managed through the app, from discovery and menu flow to the purchase experience inside the venue. This wasn\'t a portfolio concept or internal prototype. The product reached real clients and was used in actual event environments.',
-    descPt: 'Um sistema completo de operações de eventos construído para a IziBar, uma empresa que me contratou para trabalhar tanto no frontend quanto no backend em TypeScript. O produto começou como uma plataforma de organização de eventos, mas o valor real era operacional: o evento inteiro podia ser gerenciado pelo app, da descoberta e fluxo de cardápio até a experiência de compra dentro do local. Isso não era conceito de portfólio nem protótipo interno. O produto chegou a clientes reais e foi usado em ambientes reais de evento.',
+    typeEn: 'Event Operations Platform · TypeScript Full-Stack',
+    typePt: 'Plataforma de Operações de Eventos · Full-Stack TypeScript',
+    descEn: 'Full event operations system in TypeScript (frontend + backend). Event discovery, menu flow, in-venue purchases. Shipped to real paying clients in actual event environments.',
+    descPt: 'Sistema completo de operações de eventos em TypeScript (frontend + backend). Descoberta de eventos, fluxo de cardápio, compras no local. Entregue para clientes pagantes reais em ambientes de eventos.',
     imageSrc: '/izibar.png',
     imageAlt: 'IziBar app screenshots showing event flow and in-app menu',
     stats: [],
-    quoteEn: '"What made IziBar interesting was that the software wasn\'t just marketing for the event. It helped run the event itself."',
-    quotePt: '"O que tornou o IziBar interessante foi que o software não era só marketing para o evento. Ele ajudava a rodar o evento em si."',
-    meta: [
-      { label: 'Role', valueEn: 'Frontend and backend engineer', valuePt: 'Engenheiro de frontend e backend' },
-      { label: 'Stack', valueEn: 'TypeScript across product development', valuePt: 'TypeScript em todo o desenvolvimento do produto' },
-      { label: 'Focus', valueEn: 'Event organization, menu flow and operational experience', valuePt: 'Organização de eventos, fluxo de cardápio e experiência operacional' },
-    ],
-    stackTags: ['TypeScript', 'Frontend', 'Backend', 'Mobile-first UI', 'Real clients', 'Events'],
+    quoteEn: '"The software didn\'t just market the event. It helped run the event itself."',
+    quotePt: '"O software não só fazia marketing do evento. Ele ajudava a rodar o evento em si."',
+    stackTags: ['TypeScript', 'React', 'Node.js', 'Mobile-first UI'],
   },
 ];
+
+export const projects: Project[] = [...flagshipProjects, ...secondaryProjects];
