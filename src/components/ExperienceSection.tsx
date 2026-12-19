@@ -28,8 +28,8 @@ const experiences: Experience[] = [
     current: true,
     typeEn: 'Startup · Industrial IoT · AI',
     typePt: 'Startup · IoT Industrial · IA',
-    descEn: 'Co-founded the company and lead product + engineering. Building AI-powered industrial IoT solutions (Fluviex water meter OCR, Atmos sensor network, BIA/E.VA AI agents). Two enterprise clients in Rio de Janeiro.',
-    descPt: 'Co-fundei a empresa e lidero produto + engenharia. Construindo soluções IoT industriais com IA (Fluviex OCR de hidrômetros, rede de sensores Atmos, agentes IA BIA/E.VA). Dois clientes enterprise no Rio de Janeiro.',
+    descEn: 'Co-founded the company and lead product + engineering. Building AI-powered industrial IoT solutions for water and temperature monitoring. Two enterprise clients in Rio de Janeiro.',
+    descPt: 'Co-fundei a empresa e lidero produto + engenharia. Construindo soluções IoT industriais com IA para monitoramento de água e temperatura. Dois clientes enterprise no Rio de Janeiro.',
   },
   {
     id: 'flexsim',
@@ -41,8 +41,8 @@ const experiences: Experience[] = [
     current: true,
     typeEn: 'Contract · AI Recruitment Platform',
     typePt: 'Contrato · Plataforma de Recrutamento IA',
-    descEn: 'Architected multi-agent recruitment platform (Planner→Executor orchestration via MCP). Built real-time salary intelligence scrapers. Backend: FastAPI + JWT/RBAC + multi-provider LLM routing (OpenAI, Gemini, Anthropic).',
-    descPt: 'Arquitetei plataforma multi-agente de recrutamento (orquestração Planner→Executor via MCP). Construí scrapers de inteligência salarial em tempo real. Backend: FastAPI + JWT/RBAC + roteamento multi-provedor LLM (OpenAI, Gemini, Anthropic).',
+    descEn: 'Architected multi-agent recruitment platform with automated candidate profiling and real-time salary intelligence from web sources.',
+    descPt: 'Arquitetei plataforma multi-agente de recrutamento com perfilagem automática de candidatos e inteligência salarial em tempo real de fontes web.',
     link: 'https://flexsim.com.br',
   },
   {
@@ -55,8 +55,8 @@ const experiences: Experience[] = [
     current: true,
     typeEn: 'Contract · Enterprise AI Platform',
     typePt: 'Contrato · Plataforma IA Enterprise',
-    descEn: 'Built SentrIA, proprietary multi-agent data analysis platform (Planner→Codegen→Executor) with sandboxed AWS Fargate execution (16 vCPU/120GB). Reduced LLM token cost by ~55% via context propagation redesign. Enterprise clients in homologation.',
-    descPt: 'Construí o SentrIA, plataforma proprietária de análise de dados multi-agente (Planner→Codegen→Executor) com execução sandboxed em AWS Fargate (16 vCPU/120GB). Reduzi custo de tokens LLM em ~55% via redesign de propagação de contexto. Clientes enterprise em homologação.',
+    descEn: 'Built proprietary multi-agent data analysis platform with sandboxed execution. Reduced LLM token cost by ~55% via context propagation redesign. Enterprise clients in homologation.',
+    descPt: 'Construí plataforma proprietária de análise de dados multi-agente com execução sandboxed. Reduzi custo de tokens LLM em ~55% via redesign de propagação de contexto. Clientes enterprise em homologação.',
   },
   {
     id: 'izibar',
@@ -66,10 +66,10 @@ const experiences: Experience[] = [
     companyPt: 'IziBar',
     period: '2023 – 2024',
     current: false,
-    typeEn: 'TypeScript · Event Operations Platform',
-    typePt: 'TypeScript · Plataforma de Operações de Eventos',
-    descEn: 'Built complete event operations system in TypeScript (frontend + backend). Platform handled event discovery, menu flow, and in-venue purchases. Shipped to real paying clients in actual event environments.',
-    descPt: 'Construí sistema completo de operações de eventos em TypeScript (frontend + backend). Plataforma gerenciava descoberta de eventos, fluxo de cardápio e compras no local. Entregue para clientes pagantes reais em ambientes de eventos.',
+    typeEn: 'Full-Stack · Event Operations Platform',
+    typePt: 'Full-Stack · Plataforma de Operações de Eventos',
+    descEn: 'Built complete event operations system (frontend + backend). Platform handled event discovery, menu flow, and in-venue purchases. Shipped to real paying clients.',
+    descPt: 'Construí sistema completo de operações de eventos (frontend + backend). Plataforma gerenciava descoberta de eventos, fluxo de cardápio e compras no local. Entregue para clientes pagantes reais.',
   },
 ];
 

@@ -5,38 +5,38 @@ const hardSkills = [
   {
     categoryEn: 'AI & LLM Engineering',
     categoryPt: 'Engenharia de IA & LLM',
-    skillsEn: 'Multi-agent orchestration (Planner→Executor), LangGraph, MCP, context window optimization, RAG, pgvector, structured outputs, function calling, multi-LLM routing (OpenAI, Anthropic, Gemini), prompt engineering.',
-    skillsPt: 'Orquestração multi-agente (Planner→Executor), LangGraph, MCP, otimização de janela de contexto, RAG, pgvector, structured outputs, function calling, roteamento multi-LLM (OpenAI, Anthropic, Gemini), prompt engineering.',
+    skillsEn: 'Multi-agent orchestration, context window optimization, RAG pipelines, vector stores, structured outputs, function calling, multi-provider routing, prompt engineering.',
+    skillsPt: 'Orquestração multi-agente, otimização de janela de contexto, pipelines RAG, vector stores, structured outputs, function calling, roteamento multi-provedor, prompt engineering.',
   },
   {
     categoryEn: 'Backend & APIs',
     categoryPt: 'Backend & APIs',
-    skillsEn: 'Python, FastAPI, TypeScript, Node.js, REST API design, JWT + RBAC, Pydantic, SQLAlchemy, SQLModel, Prisma, Alembic migrations, Nginx.',
-    skillsPt: 'Python, FastAPI, TypeScript, Node.js, design de API REST, JWT + RBAC, Pydantic, SQLAlchemy, SQLModel, Prisma, migrations Alembic, Nginx.',
+    skillsEn: 'Python, TypeScript, Node.js, REST API design, authentication patterns, data validation, ORM patterns, database migrations.',
+    skillsPt: 'Python, TypeScript, Node.js, design de API REST, padrões de autenticação, validação de dados, padrões ORM, migrations de banco.',
   },
   {
     categoryEn: 'Databases',
     categoryPt: 'Bancos de Dados',
-    skillsEn: 'PostgreSQL (multi-tenant), Neon, Redis, DuckDB, InfluxDB. Enterprise connectors: BigQuery, Snowflake, Databricks.',
-    skillsPt: 'PostgreSQL (multi-tenant), Neon, Redis, DuckDB, InfluxDB. Conectores enterprise: BigQuery, Snowflake, Databricks.',
+    skillsEn: 'Relational databases (multi-tenant design), in-memory caching, time-series stores, analytical data warehouses, vector databases.',
+    skillsPt: 'Bancos relacionais (design multi-tenant), cache em memória, stores time-series, data warehouses analíticos, bancos vetoriais.',
   },
   {
     categoryEn: 'Cloud & Infrastructure',
     categoryPt: 'Cloud & Infraestrutura',
-    skillsEn: 'AWS (Fargate, S3, ECR, API Gateway, SigV4), Docker, Railway, DigitalOcean. Sandboxed code execution, presigned URLs, cold start optimization.',
-    skillsPt: 'AWS (Fargate, S3, ECR, API Gateway, SigV4), Docker, Railway, DigitalOcean. Execução de código sandboxed, URLs presigned, otimização de cold start.',
+    skillsEn: 'Container orchestration, sandboxed execution environments, multi-cloud deployments, cold start optimization, infrastructure as code.',
+    skillsPt: 'Orquestração de containers, ambientes de execução sandboxed, deploys multi-cloud, otimização de cold start, infraestrutura como código.',
   },
   {
     categoryEn: 'Embedded & IoT',
     categoryPt: 'Embarcado & IoT',
-    skillsEn: 'ESP32, ESP32-CAM, nRF52840, Embedded C++ (Arduino), BLE 5.0 mesh, MQTT, TinyGSM, SIM7670G 4G modem, deep sleep optimization, sensor fusion.',
-    skillsPt: 'ESP32, ESP32-CAM, nRF52840, C++ Embarcado (Arduino), BLE 5.0 mesh, MQTT, TinyGSM, modem 4G SIM7670G, otimização de deep sleep, fusão de sensores.',
+    skillsEn: 'Low-power MCU firmware (C/C++), short-range wireless protocols, cellular telemetry, deep sleep optimization, sensor fusion, edge computing.',
+    skillsPt: 'Firmware de MCU baixo consumo (C/C++), protocolos wireless de curto alcance, telemetria celular, otimização de deep sleep, fusão de sensores, edge computing.',
   },
   {
     categoryEn: 'ML & Data',
     categoryPt: 'ML & Dados',
-    skillsEn: 'Computer vision, OCR pipelines, Random Forest, Isolation Forest, KNN, scikit-learn, pandas, numpy, matplotlib, seaborn, plotly.',
-    skillsPt: 'Visão computacional, pipelines OCR, Random Forest, Isolation Forest, KNN, scikit-learn, pandas, numpy, matplotlib, seaborn, plotly.',
+    skillsEn: 'Computer vision, OCR pipelines, anomaly detection, classification algorithms, data processing pipelines, visualization.',
+    skillsPt: 'Visão computacional, pipelines OCR, detecção de anomalias, algoritmos de classificação, pipelines de processamento de dados, visualização.',
   },
 ];
 
@@ -44,14 +44,14 @@ const softSkills = [
   {
     titleEn: 'Deep focus on complex problems',
     titlePt: 'Foco profundo em problemas complexos',
-    descEn: 'When a hard problem clicks, I go deep until it\'s solved. That\'s how entire pipeline architectures get redesigned overnight.',
-    descPt: 'Quando um problema difícil encaixa, mergulho fundo até resolver. É assim que arquiteturas inteiras de pipeline são redesenhadas de uma noite para outra.',
+    descEn: 'When a hard problem clicks, I go deep until it\'s solved. That\'s how entire architectures get redesigned overnight.',
+    descPt: 'Quando um problema difícil encaixa, mergulho fundo até resolver. É assim que arquiteturas inteiras são redesenhadas de uma noite para outra.',
   },
   {
     titleEn: 'Cross-domain pattern recognition',
     titlePt: 'Reconhecimento de padrões entre domínios',
-    descEn: 'I see connections between IoT hardware behavior, AI pipeline design, and product decisions that specialists in a single area tend to miss.',
-    descPt: 'Vejo conexões entre comportamento de hardware IoT, design de pipeline de IA e decisões de produto que especialistas em uma única área tendem a perder.',
+    descEn: 'I see connections between hardware behavior, AI pipeline design, and product decisions that specialists in a single area tend to miss.',
+    descPt: 'Vejo conexões entre comportamento de hardware, design de pipeline de IA e decisões de produto que especialistas em uma única área tendem a perder.',
   },
   {
     titleEn: 'Problem-first thinking',
@@ -62,14 +62,14 @@ const softSkills = [
   {
     titleEn: 'Stakeholder communication',
     titlePt: 'Comunicação com stakeholders',
-    descEn: 'Translating technical decisions into language clients and managers actually understand. Done this at FlexSim, T&D Sustentável, Jockey Club, and Condomínio Saturno.',
-    descPt: 'Traduzir decisões técnicas para linguagem que clientes e gerentes realmente entendem. Fiz isso na FlexSim, T&D Sustentável, Jockey Club e Condomínio Saturno.',
+    descEn: 'Translating technical decisions into language clients and managers actually understand. Done this across multiple enterprise clients.',
+    descPt: 'Traduzir decisões técnicas para linguagem que clientes e gerentes realmente entendem. Fiz isso com múltiplos clientes enterprise.',
   },
   {
     titleEn: 'Fast prototyping and validation',
     titlePt: 'Prototipagem e validação rápidas',
-    descEn: 'Ship something real before overthinking. Both Rio enterprise clients were validated with working hardware prototypes in 30 days.',
-    descPt: 'Entregar algo real antes de pensar demais. Ambos os clientes enterprise do Rio foram validados com protótipos de hardware funcionando em 30 dias.',
+    descEn: 'Ship something real before overthinking. Enterprise clients were validated with working prototypes in 30 days.',
+    descPt: 'Entregar algo real antes de pensar demais. Clientes enterprise foram validados com protótipos funcionando em 30 dias.',
   },
   {
     titleEn: 'Scientific rigor',
@@ -106,34 +106,9 @@ const AboutSection = () => {
               className="font-body font-light text-sm text-muted-foreground leading-relaxed space-y-4"
             >
               <p>
-                {lang === 'en' ? (
-                  <>
-                    I build systems end-to-end — from ESP32 firmware to multi-agent AI pipelines running on AWS. Co-founder and lead engineer at{' '}
-                    <strong className="text-foreground">HiveGrid</strong>, where I've shipped AI-powered industrial IoT products to enterprise clients. 
-                    Also working as AI Software Engineer at{' '}
-                    <a href="https://www.instagram.com/experienceyourfuture" target="_blank" rel="noopener noreferrer" className="text-primary hover:opacity-75">
-                      <strong>EYF</strong>
-                    </a>{' '}
-                    (SentrIA) and{' '}
-                    <a href="https://flexsim.com.br" target="_blank" rel="noopener noreferrer" className="text-primary hover:opacity-75">
-                      <strong>FlexSim Brasil</strong>
-                    </a>{' '}
-                    (Recruitment AI platform).
-                  </>
-                ) : (
-                  <>
-                    Construo sistemas de ponta a ponta — de firmware ESP32 a pipelines de IA multi-agente rodando na AWS. Co-fundador e engenheiro líder na{' '}
-                    <strong className="text-foreground">HiveGrid</strong>, onde entreguei produtos IoT industriais com IA para clientes enterprise. 
-                    Também trabalho como Engenheiro de Software de IA na{' '}
-                    <a href="https://www.instagram.com/experienceyourfuture" target="_blank" rel="noopener noreferrer" className="text-primary hover:opacity-75">
-                      <strong>EYF</strong>
-                    </a>{' '}
-                    (SentrIA) e na{' '}
-                    <a href="https://flexsim.com.br" target="_blank" rel="noopener noreferrer" className="text-primary hover:opacity-75">
-                      <strong>FlexSim Brasil</strong>
-                    </a>{' '}
-                    (plataforma de recrutamento IA).
-                  </>
+                {t(
+                  "I build systems end-to-end — from embedded firmware to multi-agent AI pipelines in the cloud. Co-founder and lead engineer at HiveGrid, where I've shipped AI-powered industrial IoT products to enterprise clients. Also working as AI Software Engineer on enterprise data analysis and recruitment platforms.",
+                  "Construo sistemas de ponta a ponta — de firmware embarcado a pipelines de IA multi-agente na nuvem. Co-fundador e engenheiro líder na HiveGrid, onde entreguei produtos IoT industriais com IA para clientes enterprise. Também trabalho como Engenheiro de Software de IA em plataformas de análise de dados e recrutamento enterprise."
                 )}
               </p>
               <p>

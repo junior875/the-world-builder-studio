@@ -7,8 +7,8 @@ const features = [
     iconComponent: Battery,
     titleEn: 'Years on a coin cell',
     titlePt: 'Anos com uma bateria moeda',
-    descEn: 'nRF52840 in deep sleep at ~5µA. The sensor runs for 2+ years on a single CR2032 — no wiring, no recharging.',
-    descPt: 'nRF52840 em deep sleep a ~5µA. O sensor roda por mais de 2 anos com uma única CR2032 — sem fios, sem recarga.',
+    descEn: 'Ultra-low-power sensors in deep sleep mode. The network runs for 2+ years on a single coin cell — no wiring, no recharging.',
+    descPt: 'Sensores ultra-baixo consumo em modo deep sleep. A rede roda por mais de 2 anos com uma única bateria moeda — sem fios, sem recarga.',
   },
   {
     iconComponent: MessageCircle,
@@ -21,15 +21,15 @@ const features = [
     iconComponent: BarChart3,
     titleEn: 'Model routing & chart generation',
     titlePt: 'Roteamento de modelos e geração de gráficos',
-    descEn: 'E.VA can switch models depending on the task and use open-source models behind the scenes, while still generating charts and analytical outputs on demand.',
-    descPt: 'A E.VA pode trocar de modelo dependendo da tarefa e usar modelos open source por trás, enquanto ainda gera gráficos e saídas analíticas sob demanda.',
+    descEn: 'E.VA can switch models depending on the task and generate charts and analytical outputs on demand.',
+    descPt: 'A E.VA pode trocar de modelo dependendo da tarefa e gerar gráficos e saídas analíticas sob demanda.',
   },
   {
     iconComponent: Wifi,
     titleEn: 'Wireless mesh, no infrastructure',
     titlePt: 'Mesh sem fio, sem infraestrutura',
-    descEn: 'BLE 5.0 — sensors talk to a central hub over the air. No cables, no Wi-Fi required at the sensor level.',
-    descPt: 'BLE 5.0 — sensores conversam com um hub central pelo ar. Sem cabos, sem Wi-Fi no nível do sensor.',
+    descEn: 'Short-range wireless — sensors talk to a central hub over the air. No cables, no Wi-Fi required at the sensor level.',
+    descPt: 'Wireless de curto alcance — sensores conversam com um hub central pelo ar. Sem cabos, sem Wi-Fi no nível do sensor.',
   },
 ];
 
@@ -70,8 +70,8 @@ const EvaSection = () => {
               className="font-body font-light text-sm text-muted-foreground leading-relaxed mb-10"
             >
               {t(
-                "E.VA is an LLM-based AI agent for Atmos, built for temperature intelligence and operational analysis. She isn't embedded in the sensor itself — she sits on top of the sensor network, connected to the full history of temperature, humidity, anomalies, and trends. Ask her about last night's cold zone. Ask her to compare shifts, explain anomalies, or generate analytical outputs. She can switch models depending on the task and also use open-source models behind the scenes.",
-                'E.VA é um agente de IA baseado em LLM para o Atmos, construído para inteligência de temperatura e análise operacional. Ela não fica embarcada no sensor em si — ela opera por cima da rede de sensores, conectada ao histórico completo de temperatura, umidade, anomalias e tendências. Pergunte sobre a zona fria da noite passada. Peça comparações entre turnos, explicações de anomalias ou saídas analíticas. Ela pode trocar de modelo dependendo da tarefa e também usar modelos open source por trás.'
+                "E.VA is an AI agent for Atmos, built for temperature intelligence and operational analysis. She sits on top of the sensor network, connected to the full history of temperature, humidity, anomalies, and trends. Ask her about last night's cold zone. Ask her to compare shifts, explain anomalies, or generate analytical outputs.",
+                'E.VA é um agente de IA para o Atmos, construído para inteligência de temperatura e análise operacional. Ela opera por cima da rede de sensores, conectada ao histórico completo de temperatura, umidade, anomalias e tendências. Pergunte sobre a zona fria da noite passada. Peça comparações entre turnos, explicações de anomalias ou saídas analíticas.'
               )}
             </motion.p>
 

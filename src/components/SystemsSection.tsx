@@ -15,28 +15,23 @@ interface LanguageProof {
 const languageMatrix: LanguageProof[] = [
   {
     lang: 'Python',
-    projectsEn: 'SentrIA multi-agent platform, FlexSim recruitment AI, FastAPI backends, ML pipelines (scikit-learn)',
-    projectsPt: 'Plataforma multi-agente SentrIA, IA de recrutamento FlexSim, backends FastAPI, pipelines ML (scikit-learn)',
-    repos: [
-      { name: 'hivegrid-sync', url: 'https://github.com/junior875/hivegrid-sync' },
-    ],
+    projectsEn: 'Multi-agent AI platforms, backend services, ML pipelines, data analysis tooling',
+    projectsPt: 'Plataformas de IA multi-agente, serviços backend, pipelines ML, ferramentas de análise de dados',
   },
   {
     lang: 'TypeScript/JS',
-    projectsEn: 'IziBar full-stack platform, HiveGrid dashboards, React frontends, Node.js services',
-    projectsPt: 'Plataforma full-stack IziBar, dashboards HiveGrid, frontends React, serviços Node.js',
+    projectsEn: 'Full-stack web platforms, React frontends, Node.js services, real-time dashboards',
+    projectsPt: 'Plataformas web full-stack, frontends React, serviços Node.js, dashboards em tempo real',
     repos: [
-      { name: 'hivegrid-sync', url: 'https://github.com/junior875/hivegrid-sync' },
       { name: 'IC-2025 (research)', url: 'https://github.com/junior875/IC-2025' },
     ],
   },
   {
     lang: 'C/C++',
-    projectsEn: 'ESP32/nRF52840 firmware, BLE mesh protocols, Atmos sensor network, Arduino framework',
-    projectsPt: 'Firmware ESP32/nRF52840, protocolos BLE mesh, rede de sensores Atmos, framework Arduino',
+    projectsEn: 'Embedded firmware, low-power sensor networks, wireless protocols, hardware integration',
+    projectsPt: 'Firmware embarcado, redes de sensores de baixo consumo, protocolos wireless, integração de hardware',
     repos: [
       { name: 'ProjetoFinal', url: 'https://github.com/junior875/ProjetoFinal' },
-      { name: 'usb_host_bluetooth', url: 'https://github.com/junior875/usb_host_bluetooth' },
     ],
   },
   {
@@ -76,8 +71,8 @@ const SystemsSection = () => {
           </h2>
           <p className="font-body font-light text-muted-foreground max-w-2xl">
             {t(
-              'Real engineering depth across the stack — from BLE mesh protocols to multi-cloud deployments.',
-              'Profundidade real de engenharia em toda a stack — de protocolos BLE mesh a deploys multi-cloud.'
+              'Real engineering depth across the stack — from low-power embedded systems to cloud-scale distributed architectures.',
+              'Profundidade real de engenharia em toda a stack — de sistemas embarcados de baixo consumo a arquiteturas distribuídas em escala de nuvem.'
             )}
           </p>
         </motion.div>
@@ -94,21 +89,21 @@ const SystemsSection = () => {
                 <Cpu className="w-5 h-5 text-primary" />
               </div>
               <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Device Communication & Embedded', 'Comunicação de Dispositivos & Embarcado')}
+                {t('Embedded & Edge Communication', 'Embarcado & Comunicação de Borda')}
               </h3>
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <Wifi className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>BLE 5.0 mesh:</strong> {t('nRF52840 deep sleep (~5µA), custom advertising packets, hub aggregation', 'nRF52840 deep sleep (~5µA), pacotes advertising customizados, agregação via hub')}</span>
+                <span><strong>{t('Short-range wireless:', 'Wireless de curto alcance:')}</strong> {t('Ultra-low-power mesh networks, hub aggregation patterns, offline-first edge behavior', 'Redes mesh ultra-baixo consumo, padrões de agregação via hub, comportamento offline-first na borda')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Server className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>MQTT + 4G:</strong> {t('SIM7670G modem integration, retry strategies, offline-first edge behavior', 'Integração com modem SIM7670G, estratégias de retry, comportamento offline-first na borda')}</span>
+                <span><strong>{t('Cellular telemetry:', 'Telemetria celular:')}</strong> {t('Retry strategies, connection resilience, remote deployment support', 'Estratégias de retry, resiliência de conexão, suporte a deploy remoto')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Code2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>{t('Firmware:', 'Firmware:')}</strong> {t('ESP32-CAM/C3, TinyGSM, sensor fusion, power optimization', 'ESP32-CAM/C3, TinyGSM, fusão de sensores, otimização de energia')}</span>
+                <span><strong>{t('Firmware:', 'Firmware:')}</strong> {t('Deep sleep optimization, sensor fusion, power budget management', 'Otimização de deep sleep, fusão de sensores, gerenciamento de power budget')}</span>
               </li>
             </ul>
           </motion.div>
@@ -125,21 +120,21 @@ const SystemsSection = () => {
                 <Cloud className="w-5 h-5 text-primary" />
               </div>
               <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Multi-Cloud & Infrastructure', 'Multi-Cloud & Infraestrutura')}
+                {t('Cloud & Isolated Execution', 'Cloud & Execução Isolada')}
               </h3>
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <Shield className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>AWS:</strong> {t('Fargate (isolated code execution), S3, ECR, API Gateway + SigV4 auth', 'Fargate (execução isolada de código), S3, ECR, API Gateway + auth SigV4')}</span>
+                <span><strong>{t('Sandboxed execution:', 'Execução sandbox:')}</strong> {t('Secure isolated environments for untrusted code, container orchestration', 'Ambientes isolados seguros para código não confiável, orquestração de containers')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Server className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>{t('Why AWS for SentrIA:', 'Por que AWS para SentrIA:')}</strong> {t('Fargate sandbox isolation for untrusted code execution (16 vCPU/120GB)', 'Isolamento sandbox via Fargate para execução de código não confiável (16 vCPU/120GB)')}</span>
+                <span><strong>{t('Multi-cloud:', 'Multi-cloud:')}</strong> {t('Platform selection based on workload requirements, cost optimization, regional availability', 'Seleção de plataforma baseada em requisitos de workload, otimização de custo, disponibilidade regional')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Cloud className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>{t('Also:', 'Também:')}</strong> {t('Railway (this portfolio + services), DigitalOcean, Docker/docker-compose', 'Railway (este portfólio + serviços), DigitalOcean, Docker/docker-compose')}</span>
+                <span><strong>{t('Containerization:', 'Containerização:')}</strong> {t('Docker workflows, cold start optimization, resource scaling', 'Workflows Docker, otimização de cold start, escalabilidade de recursos')}</span>
               </li>
             </ul>
           </motion.div>
@@ -156,21 +151,21 @@ const SystemsSection = () => {
                 <Database className="w-5 h-5 text-primary" />
               </div>
               <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Domain Modeling & Databases', 'Modelagem de Domínio & Bancos de Dados')}
+                {t('Data Modeling & Persistence', 'Modelagem de Dados & Persistência')}
               </h3>
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <Database className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>PostgreSQL:</strong> {t('Multi-tenant schemas (HiveGrid), Neon serverless, pgvector for embeddings', 'Schemas multi-tenant (HiveGrid), Neon serverless, pgvector para embeddings')}</span>
+                <span><strong>{t('Multi-tenant design:', 'Design multi-tenant:')}</strong> {t('Schema isolation patterns, tenant-aware queries, data segregation', 'Padrões de isolamento de schema, queries tenant-aware, segregação de dados')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Code2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>ORMs:</strong> SQLAlchemy, SQLModel, Prisma · <strong>{t('Migrations:', 'Migrations:')}</strong> Alembic</span>
+                <span><strong>ORMs & {t('migrations:', 'migrations:')}</strong> {t('Type-safe data access, schema versioning, zero-downtime migrations', 'Acesso a dados type-safe, versionamento de schema, migrations sem downtime')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Server className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>{t('Also:', 'Também:')}</strong> Redis, DuckDB, InfluxDB (time-series), {t('enterprise connectors (BigQuery, Snowflake, Databricks)', 'conectores enterprise (BigQuery, Snowflake, Databricks)')}</span>
+                <span><strong>{t('Specialized stores:', 'Stores especializados:')}</strong> {t('Time-series for telemetry, in-memory caching, vector stores for embeddings', 'Time-series para telemetria, cache em memória, vector stores para embeddings')}</span>
               </li>
             </ul>
           </motion.div>
@@ -187,21 +182,21 @@ const SystemsSection = () => {
                 <Shield className="w-5 h-5 text-primary" />
               </div>
               <h3 className="font-mono-dm text-sm uppercase tracking-wider text-foreground">
-                {t('Security & Testing', 'Segurança & Testes')}
+                {t('Security & Reliability', 'Segurança & Confiabilidade')}
               </h3>
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <Shield className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>{t('Auth:', 'Auth:')}</strong> JWT + RBAC, {t('multi-tenant isolation, SigV4 for AWS services', 'isolamento multi-tenant, SigV4 para serviços AWS')}</span>
+                <span><strong>{t('Auth patterns:', 'Padrões de auth:')}</strong> {t('Token-based authentication, role-based access control, multi-tenant isolation', 'Autenticação baseada em token, controle de acesso baseado em roles, isolamento multi-tenant')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Code2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>SentrIA:</strong> {t('Sandboxed Fargate execution prevents untrusted code from accessing production infra', 'Execução sandboxed em Fargate impede código não confiável de acessar infra de produção')}</span>
+                <span><strong>{t('Sandboxing:', 'Sandboxing:')}</strong> {t('Isolated execution environments prevent untrusted code from accessing production infrastructure', 'Ambientes de execução isolados impedem código não confiável de acessar infraestrutura de produção')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Server className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span><strong>{t('Patterns:', 'Padrões:')}</strong> {t('Pydantic validation, structured outputs, rate limiting, webhook verification', 'Validação Pydantic, structured outputs, rate limiting, verificação de webhooks')}</span>
+                <span><strong>{t('Validation:', 'Validação:')}</strong> {t('Schema validation, structured outputs, rate limiting, webhook verification', 'Validação de schema, structured outputs, rate limiting, verificação de webhooks')}</span>
               </li>
             </ul>
           </motion.div>
@@ -215,14 +210,14 @@ const SystemsSection = () => {
           className="mb-12"
         >
           <h3 className="font-mono-dm text-xs uppercase tracking-[0.25em] text-primary mb-6">
-            {t('Language Matrix — What I Built', 'Matriz de Linguagens — O Que Eu Construí')}
+            {t('Language Proficiency', 'Proficiência em Linguagens')}
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
                   <th className="text-left py-3 px-4 font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">{t('Language', 'Linguagem')}</th>
-                  <th className="text-left py-3 px-4 font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">{t('Production Use', 'Uso em Produção')}</th>
+                  <th className="text-left py-3 px-4 font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">{t('Production Experience', 'Experiência em Produção')}</th>
                   <th className="text-left py-3 px-4 font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">{t('Public Repos', 'Repos Públicos')}</th>
                 </tr>
               </thead>

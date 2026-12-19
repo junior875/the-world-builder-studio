@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
 import { flagshipProjects, secondaryProjects, type Project } from '@/data/projects';
-import { X, ExternalLink, ChevronRight, Shield, GitBranch, Users } from 'lucide-react';
+import { X, ChevronRight, Users, Lock } from 'lucide-react';
 
 const ArchitectureDiagram = ({ project }: { project: Project }) => {
   const { t } = useI18n();
@@ -11,40 +11,39 @@ const ArchitectureDiagram = ({ project }: { project: Project }) => {
     return (
       <div className="bg-secondary/30 rounded-xl p-6 border border-border">
         <p className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground mb-4">
-          {t('Architecture', 'Arquitetura')}
+          {t('Conceptual Flow', 'Fluxo Conceitual')}
         </p>
-        <svg viewBox="0 0 600 200" className="w-full h-auto" fill="none">
+        <svg viewBox="0 0 600 160" className="w-full h-auto" fill="none">
           <defs>
             <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
               <path d="M0,0 L0,6 L9,3 z" fill="hsl(var(--primary))" />
             </marker>
           </defs>
-          <rect x="20" y="70" width="100" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="70" y="95" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="12" fontFamily="monospace">User</text>
-          <text x="70" y="110" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">Question</text>
+          <rect x="20" y="50" width="110" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="75" y="75" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="11" fontFamily="monospace">{t('Natural Language', 'Linguagem Natural')}</text>
+          <text x="75" y="92" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">Query</text>
           
-          <line x1="120" y1="100" x2="160" y2="100" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow)" />
+          <line x1="130" y1="80" x2="170" y2="80" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow)" />
           
-          <rect x="170" y="70" width="100" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
-          <text x="220" y="95" textAnchor="middle" fill="hsl(var(--primary))" fontSize="12" fontFamily="monospace">Planner</text>
-          <text x="220" y="110" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">Goal reasoning</text>
+          <rect x="180" y="50" width="130" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
+          <text x="245" y="75" textAnchor="middle" fill="hsl(var(--primary))" fontSize="11" fontFamily="monospace">{t('Context &', 'Contexto &')}</text>
+          <text x="245" y="92" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">{t('Orchestration', 'Orquestração')}</text>
           
-          <line x1="270" y1="100" x2="310" y2="100" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow)" />
+          <line x1="310" y1="80" x2="350" y2="80" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow)" />
           
-          <rect x="320" y="70" width="100" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
-          <text x="370" y="95" textAnchor="middle" fill="hsl(var(--primary))" fontSize="12" fontFamily="monospace">Codegen</text>
-          <text x="370" y="110" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">Python gen</text>
+          <rect x="360" y="40" width="110" height="80" rx="8" fill="hsl(var(--muted)/0.3)" stroke="hsl(var(--border))" strokeWidth="1" strokeDasharray="4" />
+          <text x="415" y="68" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">{t('Isolated', 'Execução')}</text>
+          <text x="415" y="82" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">{t('Execution', 'Isolada')}</text>
+          <text x="415" y="96" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Sandbox</text>
           
-          <line x1="420" y1="100" x2="460" y2="100" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow)" />
+          <line x1="470" y1="80" x2="510" y2="80" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow)" />
           
-          <rect x="470" y="50" width="110" height="100" rx="8" fill="hsl(var(--destructive)/0.1)" stroke="hsl(var(--destructive)/0.5)" strokeWidth="1" strokeDasharray="4" />
-          <text x="525" y="75" textAnchor="middle" fill="hsl(var(--destructive))" fontSize="10" fontFamily="monospace">AWS Fargate</text>
-          <rect x="480" y="85" width="90" height="50" rx="4" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="525" y="105" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="11" fontFamily="monospace">Executor</text>
-          <text x="525" y="120" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">16vCPU/120GB</text>
+          <rect x="520" y="50" width="60" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="550" y="75" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="11" fontFamily="monospace">{t('Validated', 'Saída')}</text>
+          <text x="550" y="92" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="monospace">{t('Output', 'Validada')}</text>
           
-          <text x="300" y="170" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="11" fontFamily="sans-serif">
-            {t('Each agent receives only necessary context (55% token reduction)', 'Cada agente recebe apenas contexto necessário (55% redução de tokens)')}
+          <text x="300" y="145" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="sans-serif">
+            {t('Optimized context propagation reduces token usage by ~55%', 'Propagação de contexto otimizada reduz uso de tokens em ~55%')}
           </text>
         </svg>
       </div>
@@ -55,42 +54,38 @@ const ArchitectureDiagram = ({ project }: { project: Project }) => {
     return (
       <div className="bg-secondary/30 rounded-xl p-6 border border-border">
         <p className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground mb-4">
-          {t('Architecture', 'Arquitetura')}
+          {t('Conceptual Flow', 'Fluxo Conceitual')}
         </p>
-        <svg viewBox="0 0 600 180" className="w-full h-auto" fill="none">
+        <svg viewBox="0 0 600 160" className="w-full h-auto" fill="none">
           <defs>
             <marker id="arrow2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
               <path d="M0,0 L0,6 L9,3 z" fill="hsl(var(--primary))" />
             </marker>
           </defs>
-          <rect x="20" y="60" width="90" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="65" y="85" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="11" fontFamily="monospace">ESP32-CAM</text>
-          <text x="65" y="100" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Photo capture</text>
+          <rect x="20" y="50" width="90" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="65" y="75" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">{t('Field Sensors', 'Sensores')}</text>
+          <text x="65" y="90" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">{t('Edge Nodes', 'de Campo')}</text>
           
-          <line x1="110" y1="90" x2="145" y2="90" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow2)" />
+          <line x1="110" y1="80" x2="150" y2="80" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow2)" />
           
-          <rect x="155" y="60" width="100" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
-          <text x="205" y="85" textAnchor="middle" fill="hsl(var(--primary))" fontSize="11" fontFamily="monospace">Gemini Vision</text>
-          <text x="205" y="100" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">LLM OCR</text>
+          <rect x="160" y="50" width="100" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="210" y="75" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">{t('Aggregation', 'Gateway de')}</text>
+          <text x="210" y="90" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Gateway</text>
           
-          <line x1="255" y1="90" x2="290" y2="90" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow2)" />
+          <line x1="260" y1="80" x2="300" y2="80" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow2)" />
           
-          <rect x="300" y="60" width="100" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="350" y="85" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="11" fontFamily="monospace">FastAPI</text>
-          <text x="350" y="100" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Validate + Store</text>
+          <rect x="310" y="50" width="100" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
+          <text x="360" y="75" textAnchor="middle" fill="hsl(var(--primary))" fontSize="10" fontFamily="monospace">{t('AI Recognition', 'Reconhecimento')}</text>
+          <text x="360" y="90" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">{t('Pipeline', 'via IA')}</text>
           
-          <line x1="400" y1="90" x2="435" y2="90" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow2)" />
+          <line x1="410" y1="80" x2="450" y2="80" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow2)" />
           
-          <rect x="445" y="40" width="130" height="45" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="510" y="60" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="11" fontFamily="monospace">WhatsApp/Z-API</text>
-          <text x="510" y="75" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Field ops</text>
+          <rect x="460" y="50" width="120" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="520" y="75" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">{t('Operations &', 'Operações &')}</text>
+          <text x="520" y="90" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">{t('Monitoring', 'Monitoramento')}</text>
           
-          <rect x="445" y="95" width="130" height="45" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
-          <text x="510" y="115" textAnchor="middle" fill="hsl(var(--primary))" fontSize="11" fontFamily="monospace">BIA Agent</text>
-          <text x="510" y="130" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">NL queries</text>
-          
-          <text x="300" y="165" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="11" fontFamily="sans-serif">
-            {t('LLM-based OCR adapts to any meter model without custom templates', 'OCR baseado em LLM adapta a qualquer modelo de medidor sem templates')}
+          <text x="300" y="140" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontFamily="sans-serif">
+            {t('AI-based recognition adapts to any meter model', 'Reconhecimento via IA adapta a qualquer modelo de medidor')}
           </text>
         </svg>
       </div>
@@ -101,45 +96,44 @@ const ArchitectureDiagram = ({ project }: { project: Project }) => {
     return (
       <div className="bg-secondary/30 rounded-xl p-6 border border-border">
         <p className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground mb-4">
-          {t('Architecture', 'Arquitetura')}
+          {t('Conceptual Flow', 'Fluxo Conceitual')}
         </p>
-        <svg viewBox="0 0 600 180" className="w-full h-auto" fill="none">
+        <svg viewBox="0 0 600 160" className="w-full h-auto" fill="none">
           <defs>
             <marker id="arrow3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
               <path d="M0,0 L0,6 L9,3 z" fill="hsl(var(--primary))" />
             </marker>
           </defs>
-          <rect x="20" y="30" width="80" height="40" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="60" y="55" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">nRF52840</text>
-          <rect x="20" y="80" width="80" height="40" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="60" y="105" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">nRF52840</text>
-          <rect x="20" y="130" width="80" height="40" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="60" y="155" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">nRF52840</text>
+          <rect x="20" y="30" width="70" height="35" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="55" y="52" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Sensor</text>
+          <rect x="20" y="75" width="70" height="35" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="55" y="97" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Sensor</text>
+          <rect x="20" y="120" width="70" height="35" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="55" y="142" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Sensor</text>
           
-          <text x="60" y="20" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">~5µA sleep</text>
+          <text x="55" y="18" textAnchor="middle" fill="hsl(var(--primary))" fontSize="8" fontFamily="monospace">{t('Ultra-low power', 'Ultra-baixo consumo')}</text>
           
-          <line x1="100" y1="50" x2="160" y2="85" stroke="hsl(var(--primary)/0.5)" strokeWidth="1.5" />
-          <line x1="100" y1="100" x2="160" y2="95" stroke="hsl(var(--primary)/0.5)" strokeWidth="1.5" />
-          <line x1="100" y1="150" x2="160" y2="105" stroke="hsl(var(--primary)/0.5)" strokeWidth="1.5" />
+          <line x1="90" y1="47" x2="150" y2="82" stroke="hsl(var(--primary)/0.5)" strokeWidth="1.5" />
+          <line x1="90" y1="92" x2="150" y2="88" stroke="hsl(var(--primary)/0.5)" strokeWidth="1.5" />
+          <line x1="90" y1="137" x2="150" y2="94" stroke="hsl(var(--primary)/0.5)" strokeWidth="1.5" />
           
-          <text x="135" y="70" textAnchor="middle" fill="hsl(var(--primary))" fontSize="9" fontFamily="monospace">BLE 5</text>
+          <text x="125" y="68" textAnchor="middle" fill="hsl(var(--primary))" fontSize="8" fontFamily="monospace">{t('Wireless', 'Wireless')}</text>
           
-          <rect x="170" y="65" width="100" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
-          <text x="220" y="90" textAnchor="middle" fill="hsl(var(--primary))" fontSize="11" fontFamily="monospace">ESP32-C3</text>
-          <text x="220" y="105" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Central hub</text>
+          <rect x="160" y="60" width="90" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="205" y="85" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">{t('Central', 'Hub')}</text>
+          <text x="205" y="100" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">{t('Hub', 'Central')}</text>
           
-          <line x1="270" y1="95" x2="310" y2="95" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow3)" />
-          <text x="290" y="85" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">MQTT</text>
+          <line x1="250" y1="90" x2="290" y2="90" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow3)" />
           
-          <rect x="320" y="65" width="100" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
-          <text x="370" y="90" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="11" fontFamily="monospace">HiveGrid</text>
-          <text x="370" y="105" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">Backend</text>
+          <rect x="300" y="60" width="100" height="60" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
+          <text x="350" y="85" textAnchor="middle" fill="hsl(var(--foreground))" fontSize="10" fontFamily="monospace">{t('Cloud', 'Plataforma')}</text>
+          <text x="350" y="100" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">{t('Platform', 'Cloud')}</text>
           
-          <line x1="420" y1="95" x2="460" y2="95" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow3)" />
+          <line x1="400" y1="90" x2="440" y2="90" stroke="hsl(var(--primary))" strokeWidth="2" markerEnd="url(#arrow3)" />
           
-          <rect x="470" y="65" width="110" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
-          <text x="525" y="90" textAnchor="middle" fill="hsl(var(--primary))" fontSize="11" fontFamily="monospace">E.VA Agent</text>
-          <text x="525" y="105" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">NL queries</text>
+          <rect x="450" y="60" width="130" height="60" rx="8" fill="hsl(var(--primary)/0.1)" stroke="hsl(var(--primary))" strokeWidth="1" />
+          <text x="515" y="85" textAnchor="middle" fill="hsl(var(--primary))" fontSize="10" fontFamily="monospace">{t('AI Agent', 'Agente IA')}</text>
+          <text x="515" y="100" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="9" fontFamily="monospace">{t('NL Queries', 'Queries NL')}</text>
         </svg>
       </div>
     );
@@ -172,10 +166,16 @@ const CaseStudyModal = ({ project, onClose }: { project: Project; onClose: () =>
       >
         <div className="sticky top-0 z-10 flex items-center justify-between p-6 bg-background/95 backdrop-blur-sm border-b border-border">
           <div>
-            <span className={`font-mono-dm text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full ${project.badgeColor}`}>
-              {project.badgeText}
-            </span>
-            <h2 className="font-display text-2xl md:text-3xl mt-2">{project.name}</h2>
+            <div className="flex items-center gap-2 mb-2">
+              <span className={`font-mono-dm text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full ${project.badgeColor}`}>
+                {project.badgeText}
+              </span>
+              <span className="font-mono-dm text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-muted text-muted-foreground flex items-center gap-1">
+                <Lock className="w-3 h-3" />
+                NDA
+              </span>
+            </div>
+            <h2 className="font-display text-2xl md:text-3xl">{project.name}</h2>
             <p className="font-mono-dm text-xs text-muted-foreground mt-1">
               {t(project.typeEn, project.typePt)}
             </p>
@@ -189,6 +189,13 @@ const CaseStudyModal = ({ project, onClose }: { project: Project; onClose: () =>
         </div>
 
         <div className="p-6 space-y-8">
+          <div className="bg-amber-500/5 border border-amber-500/20 rounded-lg p-4">
+            <p className="text-xs text-amber-400/90 flex items-center gap-2">
+              <Lock className="w-3.5 h-3.5" />
+              {t(cs.ndaNoteEn, cs.ndaNotePt)}
+            </p>
+          </div>
+
           <div>
             <h3 className="font-mono-dm text-xs uppercase tracking-wider text-primary mb-3 flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs">1</span>
@@ -202,7 +209,7 @@ const CaseStudyModal = ({ project, onClose }: { project: Project; onClose: () =>
           <div>
             <h3 className="font-mono-dm text-xs uppercase tracking-wider text-primary mb-3 flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs">2</span>
-              {t('Constraints', 'Restrições')}
+              {t('Engineering Challenges', 'Desafios de Engenharia')}
             </h3>
             <ul className="space-y-2">
               {(t(cs.constraintsEn.join('|||'), cs.constraintsPt.join('|||'))).split('|||').map((constraint, i) => (
@@ -231,52 +238,22 @@ const CaseStudyModal = ({ project, onClose }: { project: Project; onClose: () =>
             </ul>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-card border border-border rounded-xl p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <Users className="w-4 h-4 text-primary" />
-                <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">
-                  {t('My Role', 'Meu Papel')}
-                </h3>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t(cs.roleEn, cs.rolePt)}
-              </p>
+          <div className="bg-card border border-border rounded-xl p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <Users className="w-4 h-4 text-primary" />
+              <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">
+                {t('My Role', 'Meu Papel')}
+              </h3>
             </div>
-
-            {cs.securityEn && (
-              <div className="bg-card border border-border rounded-xl p-5">
-                <div className="flex items-center gap-2 mb-3">
-                  <Shield className="w-4 h-4 text-primary" />
-                  <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">
-                    {t('Security', 'Segurança')}
-                  </h3>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {t(cs.securityEn, cs.securityPt || '')}
-                </p>
-              </div>
-            )}
-
-            {cs.cicdEn && (
-              <div className="bg-card border border-border rounded-xl p-5">
-                <div className="flex items-center gap-2 mb-3">
-                  <GitBranch className="w-4 h-4 text-primary" />
-                  <h3 className="font-mono-dm text-xs uppercase tracking-wider text-muted-foreground">
-                    {t('CI/CD & Infra', 'CI/CD & Infra')}
-                  </h3>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {t(cs.cicdEn, cs.cicdPt || '')}
-                </p>
-              </div>
-            )}
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t(cs.roleEn, cs.rolePt)}
+            </p>
           </div>
 
           {project.stats.length > 0 && (
             <div>
               <h3 className="font-mono-dm text-xs uppercase tracking-wider text-primary mb-4">
-                {t('Measured Results', 'Resultados Medidos')}
+                {t('Impact', 'Impacto')}
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {project.stats.map((stat, i) => (
@@ -303,18 +280,6 @@ const CaseStudyModal = ({ project, onClose }: { project: Project; onClose: () =>
               </span>
             ))}
           </div>
-
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-all font-mono-dm text-sm"
-            >
-              View Repository
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          )}
         </div>
       </motion.div>
     </motion.div>
@@ -444,8 +409,8 @@ const ProjectsSection = () => {
           </h2>
           <p className="font-body font-light text-muted-foreground mt-4 max-w-xl">
             {t(
-              'Click any card to see the full case study: problem, constraints, architecture, trade-offs, and measured results.',
-              'Clique em qualquer card para ver o case study completo: problema, restrições, arquitetura, trade-offs e resultados medidos.'
+              'Click any card to see the case study: problem, challenges, conceptual architecture, trade-offs, and impact.',
+              'Clique em qualquer card para ver o case study: problema, desafios, arquitetura conceitual, trade-offs e impacto.'
             )}
           </p>
         </motion.div>

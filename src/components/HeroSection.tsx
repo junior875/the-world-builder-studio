@@ -33,7 +33,7 @@ const HeroSection = () => {
         { text: 'em sistemas em produção.', italic: true },
       ];
 
-  const tags = ['Python', 'TypeScript', 'Multi-agent AI', 'AWS', 'ESP32/IoT'];
+  const tags = ['Python', 'TypeScript', 'Applied AI', 'Distributed Systems', 'Embedded & IoT'];
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -81,8 +81,8 @@ const HeroSection = () => {
             className="font-body font-light text-base md:text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl"
           >
             {t(
-              "End-to-end systems — from embedded firmware (ESP32, BLE, 4G modems) to multi-agent AI pipelines on AWS. Currently shipping AI-powered industrial IoT products with enterprise clients.",
-              "Sistemas de ponta a ponta — de firmware embarcado (ESP32, BLE, modem 4G) a pipelines de IA multi-agente na AWS. Atualmente entregando produtos IoT industriais com IA para clientes enterprise."
+              "End-to-end systems — from embedded firmware to multi-agent AI pipelines in the cloud. Currently shipping AI-powered industrial IoT products with enterprise clients.",
+              "Sistemas de ponta a ponta — de firmware embarcado a pipelines de IA multi-agente na nuvem. Atualmente entregando produtos IoT industriais com IA para clientes enterprise."
             )}
           </motion.p>
 
